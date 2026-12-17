@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', 'Noto Sans Lao', 'Lao Sangam MN', sans-serif">
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".22"/></filter>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F4EE"/><stop offset="1" stop-color="#EFEAE0"/></linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B6E9A"/><stop offset="1" stop-color="#8E7AA6"/></linearGradient>
+</defs>
+<rect width="960" height="600" fill="url(#bg)"/>
+<circle cx="54" cy="50" r="26" fill="#1F1D19"/>
+<text x="54" y="59" font-size="26" font-weight="700" fill="#B89B5E" text-anchor="middle">7</text>
+<text x="96" y="61" font-size="32" font-weight="700" fill="#1F1D19" text-anchor="start">Done! Type in any app</text>
+<text x="96" y="92" font-size="17" font-weight="400" fill="#6B6558" text-anchor="start">Find ລ in the menu bar. Type karaoke and pick the Lao word.</text>
+<rect x="90" y="118" width="780" height="44" rx="10" fill="#ECECEE"/>
+<path transform="translate(108 127) scale(1.0)" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z" fill="#1F1D19"/>
+<text x="146" y="147" font-size="16" font-weight="500" fill="#1F1D19" text-anchor="start">Notes    File    Edit    Format</text>
+<rect x="676" y="125" width="30" height="30" rx="7" fill="none" stroke="#1F1D19" stroke-width="2"/>
+<text x="691" y="148" font-size="19" font-weight="700" fill="#1F1D19" text-anchor="middle">ລ</text>
+<rect x="670" y="119" width="42" height="42" rx="13" fill="none" stroke="#B89B5E" stroke-width="4" filter="url(#glow)"/>
+<text x="730" y="147" font-size="16" font-weight="500" fill="#1F1D19" text-anchor="start">Wed 9:41</text>
+<g filter="url(#shadow)"><rect x="150" y="200" width="660" height="360" rx="12" fill="#fff"/></g>
+<rect x="150" y="200" width="660" height="360" rx="12" fill="none" stroke="#0000001f"/>
+<path d="M150 238h660" stroke="#0000001a"/>
+<circle cx="170" cy="219" r="6" fill="#FF5F57"/>
+<circle cx="190" cy="219" r="6" fill="#FEBC2E"/>
+<circle cx="210" cy="219" r="6" fill="#28C840"/>
+<g filter="url(#shadow)"><rect x="200" y="270" width="470" height="56" rx="12" fill="#fff" stroke="#0000001f"/></g>
+<rect x="210" y="278" width="140" height="40" rx="8" fill="#0000000d" stroke="#B89B5E" stroke-width="2"/>
+<text x="280" y="305" font-size="19" font-weight="500" fill="#1F1D19" text-anchor="middle">ຂອບໃຈຫຼາຍໆ</text>
+<text x="430" y="305" font-size="19" font-weight="500" fill="#1F1D19" text-anchor="middle">ຄົບໃຈຫຼາຍໆ</text>
+<text x="580" y="305" font-size="19" font-weight="500" fill="#1F1D19" text-anchor="middle">ຫຼາຍ</text>
+<text x="210" y="380" font-size="26" font-weight="400" fill="#1F1D19" text-anchor="start">khob jai lai lai</text>
+<rect x="392" y="356" width="2.5" height="32" fill="#B89B5E"/>
+<text x="210" y="440" font-size="15" font-weight="400" fill="#6B6558" text-anchor="start">Pick a word: ↑ then ← → and Space, or click it.</text>
+</svg>

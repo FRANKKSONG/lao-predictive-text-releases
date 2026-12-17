@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install on Mac · ຄໍານໍາ · Lao Predictive Text</title>
+<meta name="description" content="How to install ຄໍານໍາ · Lao Predictive Text on a Mac, in 7 pictures.">
+<meta property="og:title" content="Install ຄໍານໍາ on Mac, in 7 pictures">
+<meta property="og:description" content="Free beta for macOS 13 and later, Apple chip and Intel.">
+<meta property="og:image" content="img/mac-steps/mac-install-guide.jpg">
+<meta name="theme-color" content="#1F1D19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231F1D19'/%3E%3Crect x='38' y='14' width='5' height='36' rx='2' fill='%23B89B5E'/%3E%3Cpath d='M17 46V30c0-7 5-11 11-11s8 4 8 9v18' fill='none' stroke='%23F7F4EE' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='17' cy='44' r='4' fill='%23F7F4EE'/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: "Noto Sans Lao"; src: url(fonts/NotoSansLao-Regular.ttf) format("truetype"); font-weight: 400; font-display: swap; unicode-range: U+0E80-0EFF, U+200B-200D, U+25CC; }
+  @font-face { font-family: "Noto Sans Lao"; src: url(fonts/NotoSansLao-Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; unicode-range: U+0E80-0EFF, U+200B-200D, U+25CC; }
+  :root {
+    --ink: #1F1D19; --paper: #F7F4EE; --paper-2: #EFEAE0; --line: #E2DBCD; --brass: #B89B5E; --brass-soft: #D9C69C;
+    --muted: #6B6558; --on-ink: #F7F4EE; --on-ink-muted: #B5AE9F;
+    --font: "Noto Sans Lao", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--paper); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { width: min(860px, 100% - 32px); margin-inline: auto; }
+  header { background: var(--ink); color: var(--on-ink); padding: 22px 0 46px; }
+  nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  nav img { height: 28px; display: block; }
+  nav a.back { color: var(--on-ink-muted); text-decoration: none; font-size: 15px; }
+  .eyebrow { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); font-weight: 600; margin-top: 40px; }
+  h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.15; margin: 10px 0 12px; }
+  .lead { color: var(--on-ink-muted); font-size: 18px; margin: 0 0 26px; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 14px; text-decoration: none; font-weight: 700;
+         background: var(--brass); color: var(--ink); box-shadow: 0 10px 30px -12px rgba(184,155,94,.7); }
+  .btn small { display: block; font-weight: 400; font-size: 13px; opacity: .8; }
+  .btn[aria-disabled="true"] { opacity: .6; pointer-events: none; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; color: var(--on-ink-muted); font-size: 14px; }
+  main { padding: 40px 0 30px; }
+  .step { margin: 0 0 28px; }
+  /* The pictures carry each step's title and words; the same text stays here for screen readers. */
+  .step h2, .step p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .step h2 { display: flex; align-items: center; gap: 12px; font-size: 22px; margin: 0 0 6px; }
+  .step h2 span { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--brass); font-size: 16px; }
+  .step p { margin: 0 0 14px 46px; color: var(--muted); font-size: 17px; }
+  .step img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--line); background: #fff; }
+  .tip { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--brass); border-radius: 0 14px 14px 0; padding: 16px 20px; margin: 0 0 38px; font-size: 16px; }
+  .tip b { display: block; margin-bottom: 4px; }
+  .share { text-align: center; padding: 10px 0 40px; color: var(--muted); font-size: 15px; }
+  footer { background: var(--ink); color: var(--on-ink-muted); padding: 30px 0 40px; font-size: 14px; }
+  /* On a phone the pictures' small print is too small: the words go under the picture. */
+  @media (max-width: 600px) {
+    .step { display: flex; flex-direction: column; }
+    .step img { order: 1; }
+    .step p { order: 2; position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; margin: 10px 4px 0; font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="./"><img src="img/wordmark-dark.png" alt="ຄໍານໍາ" width="69" height="28"></a>
+      <a class="back" href="./#download">← Download page</a>
+    </nav>
+    <div class="eyebrow">Mac · Free beta</div>
+    <h1>Install on your Mac in 7 steps</h1>
+    <p class="lead">About two minutes. You only do this once.</p>
+    <a class="btn js-mac" aria-disabled="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg>
+      <span>Download for Mac<small class="js-mac-ver">LaoPredictiveText-Mac.dmg</small></span>
+    </a>
+    <div class="facts"><span>macOS 13 or newer</span><span>Apple chip and Intel</span><span>Free</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="step">
+    <h2><span>1</span>Download the Mac version</h2>
+    <p>Click <b>Download for Mac</b> above. The file goes to your Downloads folder.</p>
+    <img src="img/mac-steps/step-1.svg" alt="The download page with the Mac download button" width="960" height="600" loading="lazy">
+  </section>
+  <section class="step">
+    <h2><span>2</span>Drag the app into Applications</h2>
+    <p>Open the downloaded file. A window opens: drag the <b>Lao Predictive Text</b> icon onto the <b>Applications</b> folder.</p>
+    <img src="img/mac-steps/step-2.svg" alt="Dragging the app icon onto the Applications folder" width="960" height="600" loading="lazy">
+  </section>
+  <section class="step">
+    <h2><span>3</span>Open it. macOS stops it the first time</h2>
+    <p>Open <b>Lao Predictive Text</b> from Applications. macOS says it can't check the app: click <b>Done</b>. Don't click Move to Trash.</p>
+    <img src="img/mac-steps/step-3.svg" alt="The message “Lao Predictive Text” Not Opened, with the Done button" width="960" height="600" loading="lazy">
+  </section>
+  <div class="tip"><b>Why does macOS stop it?</b>This free beta isn't registered with Apple yet (that costs a yearly fee). macOS asks you to confirm apps like this once. The app is safe: what you type never leaves your Mac.</div>
+  <section class="step">
+    <h2><span>4</span>Allow it in System Settings</h2>
+    <p>Click the Apple menu → <b>System Settings</b> → <b>Privacy &amp; Security</b>. Scroll down to <b>Security</b> and click <b>Open Anyway</b>.</p>
+    <img src="img/mac-steps/step-4.svg" alt="System Settings, Privacy and Security, with the Open Anyway button" width="960" height="600" loading="lazy">
+  </section>
+  <section class="step">
+    <h2><span>5</span>Click Open Anyway again</h2>
+    <p>Then type your Mac's password, or use Touch ID.</p>
+    <img src="img/mac-steps/step-5.svg" alt="The Open Anyway confirmation and the password box" width="960" height="600" loading="lazy">
+  </section>
+  <section class="step">
+    <h2><span>6</span>Turn on Accessibility</h2>
+    <p>The app opens a welcome window. Click <b>Open System Settings</b>, then switch on <b>Lao Predictive Text</b>. The welcome window ticks it off by itself.</p>
+    <img src="img/mac-steps/step-6.svg" alt="System Settings, Accessibility, with Lao Predictive Text switched on" width="960" height="600" loading="lazy">
+  </section>
+  <section class="step">
+    <h2><span>7</span>Done! Type in any app</h2>
+    <p>You'll find <b>ລ</b> in the menu bar at the top. Type karaoke such as <b>khob jai</b>, and pick the Lao word from the bar.</p>
+    <img src="img/mac-steps/step-7.svg" alt="Typing khob jai lai lai with the Lao suggestions above it" width="960" height="600" loading="lazy">
+  </section>
+  <div class="share">Want to send these steps to a friend? <a href="img/mac-steps/mac-install-guide.jpg" download>Save all 7 as one picture</a>.</div>
+</main>
+
+<footer>
+  <div class="wrap">ຄໍານໍາ · Lao Predictive Text · Mac beta</div>
+</footer>
+
+<script>
+// The download button: the newest LaoPredictiveText-Mac-*.dmg on GitHub (as on the main page).
+(function () {
+  const repos = ["FRANKKSONG/lao-predictive-text-releases", "FRANKKSONG/lao-predictive-text"];
+  const mac = /^LaoPredictiveText-Mac-.*\.dmg$/i;
+  const parts = t => (t.match(/\d+/g) || []).map(Number);
+  const newer = (a, b) => { const x = parts(a), y = parts(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+  Promise.all(repos.map(r => fetch(`https://api.github.com/repos/${r}/releases?per_page=20`).then(x => x.ok ? x.json() : []).catch(() => [])))
+    .then(lists => {
+      let best = null;
+      for (const list of lists) for (const rel of list) {
+        if (rel.draft) continue;
+        const a = (rel.assets || []).find(a => mac.test(a.name));
+        if (a && (!best || newer(rel.tag_name, best.tag))) best = { tag: rel.tag_name, url: a.browser_download_url, name: a.name, size: a.size };
+      }
+      if (!best) return;
+      document.querySelectorAll(".js-mac").forEach(a => { a.href = best.url; a.removeAttribute("aria-disabled"); });
+      document.querySelectorAll(".js-mac-ver").forEach(s => s.textContent = best.name + " · " + (best.size / 1048576).toFixed(1) + " MB");
+    });
+})();
+</script>
+</body>
+</html>

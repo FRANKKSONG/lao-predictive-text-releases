@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', 'Noto Sans Lao', 'Lao Sangam MN', sans-serif">
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".22"/></filter>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F4EE"/><stop offset="1" stop-color="#EFEAE0"/></linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B6E9A"/><stop offset="1" stop-color="#8E7AA6"/></linearGradient>
+</defs>
+<rect width="960" height="600" fill="url(#bg)"/>
+<circle cx="54" cy="50" r="26" fill="#1F1D19"/>
+<text x="54" y="59" font-size="26" font-weight="700" fill="#B89B5E" text-anchor="middle">4</text>
+<text x="96" y="61" font-size="32" font-weight="700" fill="#1F1D19" text-anchor="start">Allow it in System Settings</text>
+<text x="96" y="92" font-size="17" font-weight="400" fill="#6B6558" text-anchor="start">Apple menu → System Settings → Privacy &amp; Security. Scroll down, click Open Anyway.</text>
+<g filter="url(#shadow)"><rect x="90" y="115" width="780" height="465" rx="12" fill="#fff"/></g>
+<rect x="90" y="115" width="780" height="465" rx="12" fill="none" stroke="#0000001f"/>
+<path d="M90 153h780" stroke="#0000001a"/>
+<circle cx="110" cy="134" r="6" fill="#FF5F57"/>
+<circle cx="130" cy="134" r="6" fill="#FEBC2E"/>
+<circle cx="150" cy="134" r="6" fill="#28C840"/>
+<rect x="91" y="154" width="210" height="425" fill="#F2F2F4"/>
+<text x="324" y="185" font-size="20" font-weight="700" fill="#1F1D19" text-anchor="start">Privacy &amp; Security</text>
+<rect x="110" y="175" width="18" height="18" rx="5" fill="#A9A9B0"/>
+<text x="138" y="189" font-size="13.5" font-weight="400" fill="#1F1D19" text-anchor="start">Wi‑Fi</text>
+<rect x="110" y="209" width="18" height="18" rx="5" fill="#A9A9B0"/>
+<text x="138" y="223" font-size="13.5" font-weight="400" fill="#1F1D19" text-anchor="start">Bluetooth</text>
+<rect x="110" y="243" width="18" height="18" rx="5" fill="#A9A9B0"/>
+<text x="138" y="257" font-size="13.5" font-weight="400" fill="#1F1D19" text-anchor="start">Network</text>
+<rect x="110" y="277" width="18" height="18" rx="5" fill="#A9A9B0"/>
+<text x="138" y="291" font-size="13.5" font-weight="400" fill="#1F1D19" text-anchor="start">Notifications</text>
+<rect x="110" y="311" width="18" height="18" rx="5" fill="#A9A9B0"/>
+<text x="138" y="325" font-size="13.5" font-weight="400" fill="#1F1D19" text-anchor="start">Sound</text>
+<rect x="110" y="345" width="18" height="18" rx="5" fill="#A9A9B0"/>
+<text x="138" y="359" font-size="13.5" font-weight="400" fill="#1F1D19" text-anchor="start">Focus</text>
+<rect x="110" y="379" width="18" height="18" rx="5" fill="#A9A9B0"/>
+<text x="138" y="393" font-size="13.5" font-weight="400" fill="#1F1D19" text-anchor="start">General</text>
+<rect x="110" y="413" width="18" height="18" rx="5" fill="#A9A9B0"/>
+<text x="138" y="427" font-size="13.5" font-weight="400" fill="#1F1D19" text-anchor="start">Appearance</text>
+<rect x="110" y="447" width="18" height="18" rx="5" fill="#A9A9B0"/>
+<text x="138" y="461" font-size="13.5" font-weight="400" fill="#1F1D19" text-anchor="start">Accessibility</text>
+<rect x="100" y="475" width="190" height="30" rx="7" fill="#0A84FF"/>
+<rect x="110" y="481" width="18" height="18" rx="5" fill="#fff"/>
+<text x="138" y="495" font-size="13.5" font-weight="500" fill="#fff" text-anchor="start">Privacy &amp; Security</text>
+<rect x="110" y="515" width="18" height="18" rx="5" fill="#A9A9B0"/>
+<text x="138" y="529" font-size="13.5" font-weight="400" fill="#1F1D19" text-anchor="start">Desktop &amp; Dock</text>
+<rect x="110" y="549" width="18" height="18" rx="5" fill="#A9A9B0"/>
+<text x="138" y="563" font-size="13.5" font-weight="400" fill="#1F1D19" text-anchor="start">Displays</text>
+<rect x="324" y="205" width="520" height="34" rx="8" fill="#F2F2F4"/>
+<rect x="324" y="249" width="520" height="34" rx="8" fill="#F2F2F4"/>
+<rect x="324" y="293" width="520" height="34" rx="8" fill="#F2F2F4"/>
+<rect x="324" y="337" width="520" height="34" rx="8" fill="#F2F2F4"/>
+<text x="324" y="395" font-size="15" font-weight="700" fill="#1F1D19" text-anchor="start">Security</text>
+<rect x="324" y="410" width="520" height="104" rx="10" fill="#F2F2F4"/>
+<text x="344" y="448" font-size="14" font-weight="400" fill="#1F1D19" text-anchor="start">“Lao Predictive Text” was blocked to protect your Mac.</text>
+<rect x="696" y="465" width="130" height="34" rx="8" fill="#E9E9EB"/><text x="761.0" y="487.0" font-size="14" font-weight="600" fill="#1F1D19" text-anchor="middle">Open Anyway</text>
+<rect x="690" y="459" width="142" height="46" rx="14" fill="none" stroke="#B89B5E" stroke-width="4" filter="url(#glow)"/>
+<g transform="translate(818 492)"><path d="M0 0v26l7-6 5 11 5-2-5-11h9z" fill="#000" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>
+<text x="844" y="395" font-size="14" font-weight="600" fill="#B89B5E" text-anchor="end">↓ scroll down</text>
+</svg>

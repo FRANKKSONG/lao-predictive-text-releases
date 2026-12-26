@@ -4,309 +4,429 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ຄໍານໍາ · Lao Predictive Text</title>
-<meta name="description" content="ໂປຣແກຣມຊ່ວຍພິມພາສາລາວ ສຳລັບ Windows 10 / 11 · Mac · ຟຣີ. ເພື່ອການຂຽນທີ່ງ່າຍຂຶ້ນ, ຖືກຕ້ອງຫຼາຍຂຶ້ນ ແລະ ໄວຂຶ້ນ! Type naturally. Write beautifully.">
+<meta name="description" content="ໂປຣແກຣມຊ່ວຍພິມພາສາລາວ ສຳລັບ Windows 10 / 11 · Mac · ຟຣີ. ເພື່ອການຂຽນທີ່ງ່າຍຂຶ້ນ, ຖືກຕ້ອງຫຼາຍຂຶ້ນ ແລະ ໄວຂຶ້ນ! Lao typing, in comfort.">
 <meta property="og:title" content="ຄໍານໍາ · Lao Predictive Text">
-<meta property="og:description" content="ເພື່ອການຂຽນທີ່ງ່າຍຂຶ້ນ, ຖືກຕ້ອງຫຼາຍຂຶ້ນ ແລະ ໄວຂຶ້ນ! Type naturally. Write beautifully.">
-<meta property="og:image" content="img/share.png">
+<meta property="og:description" content="ເພື່ອການຂຽນທີ່ງ່າຍຂຶ້ນ, ຖືກຕ້ອງຫຼາຍຂຶ້ນ ແລະ ໄວຂຶ້ນ! Lao typing, in comfort.">
+<meta property="og:image" content="https://frankksong.github.io/lao-predictive-text-releases/img/share-wide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://frankksong.github.io/lao-predictive-text-releases/">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#1F1D19">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231F1D19'/%3E%3Crect x='38' y='14' width='5' height='36' rx='2' fill='%23B89B5E'/%3E%3Cpath d='M17 46V30c0-7 5-11 11-11s8 4 8 9v18' fill='none' stroke='%23F7F4EE' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='17' cy='44' r='4' fill='%23F7F4EE'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#10110F">
+<link rel="icon" href="img/icon-180.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <style>
-  /* Lao letters from Noto Sans Lao (served from this site, no font service), everything else in the system font. */
+  @font-face { font-family: "Noto Serif Lao"; src: url(fonts/NotoSerifLao.ttf) format("truetype"); font-weight: 100 900; font-stretch: 62% 100%; font-display: swap; }
   @font-face { font-family: "Noto Sans Lao"; src: url(fonts/NotoSansLao-Regular.ttf) format("truetype"); font-weight: 400; font-display: swap; unicode-range: U+0E80-0EFF, U+200B-200D, U+25CC; }
   @font-face { font-family: "Noto Sans Lao"; src: url(fonts/NotoSansLao-SemiBold.ttf) format("truetype"); font-weight: 600; font-display: swap; unicode-range: U+0E80-0EFF, U+200B-200D, U+25CC; }
   @font-face { font-family: "Noto Sans Lao"; src: url(fonts/NotoSansLao-Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; unicode-range: U+0E80-0EFF, U+200B-200D, U+25CC; }
 
+  /* An old print of Laos, scanned: true black, bone paper, and one gold ink. Pictures are drawn as single dots (see "The old pictures" in the script). */
   :root {
-    --ink: #1F1D19; --ink-2: #2A2721; --ink-3: #3A362E;
-    --paper: #F7F4EE; --paper-2: #EFEAE0; --line: #E2DBCD;
-    --brass: #B89B5E; --brass-soft: #D9C69C;
-    --text: #1F1D19; --muted: #6B6558; --on-ink: #F7F4EE; --on-ink-muted: #B5AE9F;
-    --font: "Noto Sans Lao", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --r: 18px;
+    --ink: #10110F; --well: #0A0B09; --card: rgba(255,255,255,.07); --edge: rgba(236,235,228,.17);
+    --gold: #E8BA4F; --gold-2: #F0C868; --bone: #ECEBE4; --quiet: #A6A79F; --paper: #E9E8E0; --paper-line: #BDBDB3; --muted: #50514A;
+    --sans: "Noto Sans Lao", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --serif: "Noto Serif Lao", "Noto Sans Lao", Georgia, serif;
   }
+  /* The film grain is as fine as the screen: one grain, one dot of it. */
+  :root { --grain: 512px; }
+  @media (min-resolution: 1.2dppx) { :root { --grain: 409.6px; } } @media (min-resolution: 1.4dppx) { :root { --grain: 341.33px; } } @media (min-resolution: 1.7dppx) { :root { --grain: 256px; } } @media (min-resolution: 2.5dppx) { :root { --grain: 204.8px; } }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: var(--font); color: var(--text); background: var(--paper); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.75; color: var(--bone); background: var(--ink) url(img/art/film-dark.webp) 0 0 / var(--grain); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
+  h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  img, video, svg { display: block; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
-  .eyebrow { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); font-weight: 600; }
-  .en { color: var(--muted); font-size: .92em; }
-  :lang(lo) .en, .en { line-height: 1.55; }
+  .cur { display: inline-block; width: .07em; min-width: 2px; height: 1em; margin-left: .08em; vertical-align: -.12em; background: var(--gold); }
+  kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 38px; padding: 0 12px; font: 600 15px/1 var(--sans);
+        border: 1.5px solid currentColor; border-bottom-width: 4px; border-radius: 7px; }
 
-  /* ---------- top ---------- */
-  header.hero { background: radial-gradient(1200px 600px at 20% -10%, #4A4232 0%, transparent 60%),
-                            radial-gradient(900px 600px at 110% 110%, #3B3550 0%, transparent 55%), var(--ink);
-                color: var(--on-ink); padding: 22px 0 88px; overflow: hidden; }
-  nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  nav .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  nav .brand img { height: 34px; width: auto; }
-  nav .brand span { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--on-ink-muted); }
-  nav .links { display: flex; gap: 22px; font-size: 15px; }
-  nav .links a { text-decoration: none; color: var(--on-ink-muted); }
-  nav .links a:hover { color: var(--on-ink); }
+  /* ---------- opening ---------- */
+  .hero { position: relative; isolation: isolate; color: var(--ink); background: var(--paper) url(img/art/film-light.webp) 0 0 / var(--grain); }
+  .oldprint { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  /* The dark ground is there before the picture is, so the words on it can always be read. */
+  .sheet { background: linear-gradient(transparent calc(100% - 290px), var(--ink) calc(100% - 190px)); }
+  .sheet { position: absolute; z-index: -1; left: 0; right: 0; top: 0; bottom: -1px; overflow: hidden; }
+  .sheet::before { content: ""; position: absolute; z-index: 1; /* over the picture's own black */ left: 0; right: 0; bottom: 0; height: 310px; background: url(img/art/film-dark.webp) 0 0 / var(--grain); -webkit-mask: linear-gradient(transparent, #000 45%); mask: linear-gradient(transparent, #000 45%); } .facts { position: relative; }
+  .night, .street, .plate-pic { overflow: hidden; }
+  /* The logo's cursor crosses the page once and leaves the picture behind it, as a scanner does. */
+  .scan .oldprint { animation: print 1.9s cubic-bezier(.45,.05,.35,1) both; } .scan::after { content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; left: 0; width: 7px; background: var(--gold); animation: pass 1.9s cubic-bezier(.45,.05,.35,1) both; }
+  @keyframes print { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes pass { from { transform: translateX(0); } to { transform: translateX(100vw); } }
+  .land { min-height: clamp(890px, 64vw, 1120px); display: flex; flex-direction: column; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
+  .top nav { display: flex; gap: 32px; font-size: 15px; }
+  .top nav a { color: var(--ink); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .top nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  .lang { display: inline-flex; background: var(--paper); }
+  .lang button { font: 400 15px/1 var(--sans); min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--ink); cursor: pointer; }
+  .lang button[aria-pressed="true"] { font-weight: 600; box-shadow: inset 0 -3px 0 var(--gold); }
 
-  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; margin-top: 64px; }
-  .hero h1 { margin: 0; font-weight: 700; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.35; letter-spacing: -.005em; }
-  .hero .tag { margin: 14px 0 0; font-size: clamp(17px, 1.6vw, 20px); color: var(--brass-soft); letter-spacing: .02em; }
-  .hero .lead { margin: 18px 0 0; color: var(--on-ink-muted); font-size: 17px; }
+  .say-it { width: min(540px, 100%); padding: 34px 0 0; }
+  .logo { width: clamp(230px, 27vw, 350px); height: auto; margin-left: -5px; }
+  .say-it h1 { position: relative; margin-top: 20px; font-family: var(--serif); font-weight: 500; font-stretch: 75%; font-size: clamp(38px, 4.4vw, 56px); line-height: 1.45; color: var(--ink); white-space: nowrap; }
+  .say-it .kar { display: none; position: absolute; inset: 0; color: var(--ink); letter-spacing: -.01em; }
+  .typing-in .lao { visibility: hidden; } .typing-in .kar { display: block; }
+  .say-it .lao { display: inline-block; transform-origin: 0 50%; } .turned .lao { animation: turn .55s cubic-bezier(.2,1.5,.4,1); }
+  @keyframes turn { from { transform: scaleX(.74); color: #C08A12; } 55% { color: #C08A12; } }
+  .say-it .cur { animation: blink 1.1s steps(1) infinite; } .typing-in .cur { animation: none; }
+  @keyframes blink { 55% { opacity: 0; } }
+  .motto { font-family: var(--serif); font-weight: 400; font-size: 20px; line-height: 1.6; }
+  .promise { max-width: 29em; margin-top: 10px; color: #2C2D28; font-size: 17px; line-height: 1.7; }
 
-  .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
-  .btn { display: inline-flex; align-items: center; gap: 14px; padding: 14px 22px 14px 18px; border-radius: 14px; text-decoration: none;
-         font-weight: 600; font-size: 17px; line-height: 1.3; transition: transform .15s ease, box-shadow .15s ease, background .15s; }
-  .btn small { display: block; font-weight: 400; font-size: 13px; opacity: .78; }
-  .btn svg { flex: none; }
-  .btn.primary { background: var(--brass); color: var(--ink); box-shadow: 0 10px 30px -12px rgba(184,155,94,.7); }
-  .btn.primary:hover { transform: translateY(-1px); box-shadow: 0 14px 34px -12px rgba(184,155,94,.85); background: #C2A66A; }
-  .btn.ghost { color: var(--on-ink); border: 1px solid rgba(247,244,238,.18); background: rgba(247,244,238,.04); cursor: default; }
-  .note { margin-top: 16px; font-size: 13px; color: var(--on-ink-muted); }
+  /* Buttons: gold for this computer, an outline for the other one. */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 0 28px; border: 1.5px solid var(--gold); border-radius: 2px; font: 600 17px/1.4 var(--sans); color: var(--gold); text-decoration: none; white-space: nowrap; transition: background .15s, color .15s; }
+  .btn svg { flex: none; width: 20px; height: 20px; }
+  .btn:hover { background: rgba(232,186,79,.12); }
+  .btn.solid { background: var(--gold); color: var(--ink); } .btn.solid:hover { background: var(--gold-2); border-color: var(--gold-2); }
+  .hero .btn { border-color: var(--ink); color: var(--ink); background: var(--paper); } .hero .btn:hover { background: #fff; } .hero .btn.solid { background: var(--ink); color: var(--bone); } .hero .btn.solid:hover { background: #2B2C28; border-color: #2B2C28; }
+  .cta { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 26px; }
+  .facts { margin-top: auto; padding: 110px 0 34px; color: var(--bone); font-size: 15px; } .facts .plate { color: var(--quiet); font-size: 13.5px; }
+  .on-phone { display: none; }
 
-  /* ---------- the live demo ---------- */
-  .demo { position: relative; padding: 118px 22px 26px; border-radius: 24px;
-          background: linear-gradient(180deg, rgba(247,244,238,.07), rgba(247,244,238,.03));
-          border: 1px solid rgba(247,244,238,.10); box-shadow: 0 30px 80px -30px rgba(0,0,0,.6); }
-  .demo .label { position: absolute; left: 24px; top: 16px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--on-ink-muted); }
-  .field { position: relative; background: #141310; border: 1px solid rgba(247,244,238,.10); border-radius: 14px; padding: 16px 18px;
-           font-size: 22px; min-height: 64px; white-space: pre; color: var(--on-ink); }
-  .field .ghost { color: rgba(247,244,238,.34); }
-  .field .caret { display: inline-block; width: 2px; height: 1.15em; background: var(--brass); vertical-align: -0.2em; margin: 0 1px; animation: blink 1.05s steps(1) infinite; }
-  .field .done { border-radius: 4px; }
-  .field .done.flash { animation: wash .7s ease-out; }
-  @keyframes wash { 0% { background: rgba(184,155,94,0); } 20% { background: rgba(184,155,94,.32); } 100% { background: rgba(184,155,94,0); } }
-  @keyframes blink { 50% { opacity: 0; } }
-  .bar { position: absolute; left: 22px; top: 48px; display: flex; align-items: stretch; padding: 4px; gap: 0; border-radius: 13px;
-         background: rgba(52,48,41,.86); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
-         border: 1px solid rgba(247,244,238,.12); box-shadow: 0 12px 30px -10px rgba(0,0,0,.55);
-         opacity: 0; transform: translateY(6px); transition: opacity .16s ease-out, transform .16s ease-out; pointer-events: none; }
-  .bar.show { opacity: 1; transform: none; }
-  .chip { position: relative; padding: 7px 16px 9px; font-size: 17px; border-radius: 9px; color: var(--on-ink); white-space: nowrap; transition: background .12s; }
-  .chip + .chip::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 1px; background: rgba(247,244,238,.12); }
-  .chip.sel { background: rgba(247,244,238,.12); }
+  /* ---------- the box: the app's own welcome page, working ---------- */
+  .try { padding: 76px 0 96px; }
+  .demo { max-width: 860px; margin-inline: auto; }
+  .stage { position: relative; padding-top: 60px; }
+  .field { position: relative; display: flex; align-items: center; min-height: 68px; padding: 14px 20px 14px 66px; border-radius: 12px; background: var(--well);
+           border: 1px solid var(--edge); font-size: 23px; white-space: pre; overflow: hidden; cursor: text; transition: border-color .2s; }
+  .field.typing, .field.trying { border-color: var(--gold); }
+  .field .tile { position: absolute; left: 14px; top: 15px; width: 36px; height: 36px; border-radius: 9px; }
+  .field .ghost { color: rgba(247,244,238,.4); }
+  .field .caret { flex: none; width: 2px; height: 1.2em; margin: 0 1px; background: var(--gold); animation: blink 1.1s steps(1) infinite; }
+  .field .caret.jump { animation: jump .5s ease-out; }
+  .field .done { border-radius: 4px; } .field .done.flash { animation: wash .8s ease-out; }
+  @keyframes wash { 0%, 45% { color: var(--gold); } }
+  @keyframes jump { from { box-shadow: 0 0 0 0 rgba(232,186,79,.8); } to { box-shadow: 0 0 0 10px rgba(232,186,79,0); } }
+  .field.trying { display: block; white-space: normal; } .field.trying > span:not(.tile) { display: none; }
+  .tryarea { position: relative; }
+  .tryarea textarea, .tryarea .mirror { font: inherit; line-height: 1.6; margin: 0; padding: 0; border: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .tryarea textarea { position: relative; display: block; width: 100%; min-height: 1.6em; resize: none; overflow: hidden; background: transparent; color: var(--bone); outline: 0; caret-color: var(--gold); }
+  .tryarea textarea::placeholder { color: rgba(247,244,238,.5); font-size: .8em; }
+  .tryarea .mirror { position: absolute; inset: 0; color: transparent; pointer-events: none; }
+  .bar { position: absolute; left: 50px; top: 0; z-index: 2; display: flex; max-width: calc(100% - 50px); padding: 4px; border-radius: 12px; background: #20211E; border: 1px solid rgba(255,255,255,.14);
+         opacity: 0; transform: translateY(6px); transition: opacity .16s, transform .16s; pointer-events: none; overflow: hidden; }
+  .bar.show { opacity: 1; transform: none; } .bar.live { pointer-events: auto; }
+  .chip { position: relative; padding: 6px 17px 10px; font: 400 17px/1.6 var(--sans); border: 0; background: none; border-radius: 8px; color: var(--bone); white-space: nowrap; }
+  .bar.live .chip { cursor: pointer; } .bar.live .chip:hover { background: rgba(255,255,255,.08); }
+  .chip.sel { background: rgba(255,255,255,.14); } .chip.fix { color: var(--gold-2); }
+  .chip + .chip::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 1px; background: rgba(255,255,255,.13); }
   .chip.sel::before, .chip.sel + .chip::before { opacity: 0; }
-  .chip.mark::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 14px; height: 3px; margin-left: -7px; border-radius: 2px; background: var(--brass); }
-  .keys { display: flex; align-items: center; gap: 10px; margin-top: 16px; min-height: 34px; color: var(--on-ink-muted); font-size: 14px; }
-  .key { display: inline-grid; place-items: center; min-width: 34px; height: 30px; padding: 0 9px; border-radius: 8px; font-size: 14px; font-weight: 600;
-         color: var(--on-ink); background: linear-gradient(180deg, #3E3A32, #2C2922); border: 1px solid rgba(247,244,238,.14);
-         box-shadow: 0 2px 0 rgba(0,0,0,.5); opacity: 0; transform: translateY(3px); transition: opacity .15s, transform .15s; }
-  .key.on { opacity: 1; transform: none; }
-  .key.press { transform: translateY(2px); box-shadow: 0 0 0 rgba(0,0,0,.5); background: linear-gradient(180deg, #CDB27A, #B89B5E); color: var(--ink); }
+  .chip.mark::after { content: ""; position: absolute; left: 50%; bottom: 4px; width: 16px; height: 3px; margin-left: -8px; border-radius: 2px; background: var(--gold); }
+  .guide-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; margin-top: 16px; min-height: 40px; font-size: 16px; line-height: 1.5; text-align: center; }
+  .step { display: none; }
+  .key { display: inline-grid; place-items: center; min-width: 38px; height: 34px; padding: 0 11px; border-radius: 7px; font-size: 15px; font-weight: 600; background: #20211E; border: 1px solid rgba(255,255,255,.2); border-bottom-width: 3px; }
+  .key:empty { display: none; } .key.press { transform: translateY(2px); background: var(--gold); color: var(--ink); }
+  .try-tools { display: flex; gap: 8px; }
+  .try-tools button { font: 600 14px/1 var(--sans); min-height: 38px; padding: 0 16px; border-radius: 2px; cursor: pointer; color: var(--bone); background: rgba(255,255,255,.1); border: 0; }
+  .try-tools button:first-child { background: var(--gold); color: var(--ink); }
+  .light-note { margin: 8px auto 0; max-width: 46em; font-size: 14px; text-align: center; color: var(--quiet); }
+
+  /* The things to try: one lattice, not a pile of cards. */
+  .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: 30px; background: var(--edge); border: 1px solid var(--edge); border-radius: 2px; overflow: hidden; }
+  .tab { position: relative; min-height: 118px; padding: 18px 12px 16px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px;
+         font: inherit; color: var(--bone); background: var(--ink); border: 0; cursor: pointer; transition: background .15s; }
+  .tab:hover { background: #1A1B18; } .tab[aria-pressed="true"] { background: #20211E; } .tab[aria-pressed="true"] .name { color: var(--gold); }
+  .tab:focus-visible, .try-tab:focus-visible { outline-offset: -4px; }
+  .tab .art { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 20px; line-height: 1.5; white-space: nowrap; }
+  .tab .art .cur { margin: 0 -5px; } .tab .art i { font-style: normal; color: var(--quiet); font-size: .85em; }
+  .tab .name { font-size: 14.5px; font-weight: 600; line-height: 1.5; }
+  .tab .track { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; } .tab .fill { display: block; width: 0; height: 100%; background: var(--gold); transition: width .5s ease; }
+  .try-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 118px; padding: 14px 12px; border: 0; background: var(--ink); color: var(--gold); font: 600 16px/1.5 var(--sans); cursor: pointer; transition: background .15s; }
+  .try-tab:hover { background: #1A1B18; }
+  .try-tab svg { width: 24px; height: 24px; flex: none; order: -1; }
 
   /* ---------- sections ---------- */
-  section { padding: 92px 0; }
-  section h2 { margin: 6px 0 10px; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.35; font-weight: 700; }
-  section .intro { max-width: 760px; font-size: 18px; color: #3E3A31; }
-  .why { background: var(--paper); }
-  .why .quote { margin-top: 26px; padding: 26px 28px; border-left: 3px solid var(--brass); background: #fff; border-radius: 0 var(--r) var(--r) 0;
-                max-width: 820px; font-size: 18px; box-shadow: 0 1px 0 var(--line); }
+  section { padding: 104px 0; }
+  .big { font-family: var(--serif); font-weight: 400; font-stretch: 75%; font-size: clamp(38px, 5.6vw, 72px); line-height: 1.4; text-wrap: balance; }
+  .lead { max-width: 36em; margin-top: 8px; font-size: 18px; color: var(--quiet); }
+  .paper { background: var(--paper) url(img/art/film-light.webp) 0 0 / var(--grain); color: var(--ink); }
+  .plate-pic { position: relative; aspect-ratio: 760 / 1028; border: 1px solid var(--ink); } figcaption { margin-top: 12px; color: var(--muted); font-size: 14px; } .paper .lead { color: var(--muted); } .paper + .paper { margin-top: -1px; } .lead { text-wrap: pretty; }
+  .paper :focus-visible { outline-color: var(--ink); }
 
-  .features { background: var(--paper-2); }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 34px 0 0; padding: 0; list-style: none; }
-  .grid li { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 20px 22px; font-size: 16.5px; line-height: 1.65;
-             position: relative; transition: transform .2s ease, box-shadow .2s ease; }
-  .grid li:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgba(31,29,25,.35); }
-  .grid li::before { content: ""; display: block; width: 18px; height: 3px; border-radius: 2px; background: var(--brass); margin-bottom: 12px; }
+  .edge { height: 77px; margin-bottom: -1px; background: url(img/art/edge.png) 0 0 / 819px 77px repeat-x; } .edge.down { transform: scaleY(-1); margin: -1px 0 0; }
+  /* What we believe, beside the name. */
+  .words-of-ours { padding: 56px 0 128px; }
+  .words-of-ours .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 72px; align-items: start; }
+  .words-of-ours img { width: min(330px, 74%); height: auto; }
+  .words-of-ours p { font-family: var(--serif); font-size: 21px; line-height: 1.8; color: #C9C8BF; } .words-of-ours p + p { margin-top: 22px; }
+  .words-of-ours p:first-child { font-size: clamp(28px, 3.5vw, 42px); font-stretch: 80%; line-height: 1.6; color: var(--bone); text-wrap: balance; }
 
-  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 30px 30px 26px; }
-  .card h3 { margin: 4px 0 14px; font-size: 24px; }
-  ol.num { counter-reset: n; list-style: none; margin: 0; padding: 0; }
-  ol.num li { counter-increment: n; position: relative; padding: 0 0 14px 46px; font-size: 16.5px; }
-  ol.num li::before { content: counter(n); position: absolute; left: 0; top: 1px; width: 30px; height: 30px; border-radius: 50%;
-                      display: grid; place-items: center; font-size: 14px; font-weight: 700; background: var(--ink); color: var(--brass-soft); }
+  .swap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; align-items: center; }
+  .swap .from { margin-top: 44px; font-family: var(--serif); font-size: clamp(20px, 2.4vw, 28px); color: var(--muted); }
+  .swap .to { font-family: var(--serif); font-weight: 500; font-stretch: 75%; font-size: clamp(38px, 5.2vw, 64px); line-height: 1.5; white-space: nowrap; }
+  .swap .to .cur { background: var(--gold); }
+  .source { margin-top: 72px; padding-top: 30px; border-top: 1px solid var(--paper-line); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px 72px; }
+  .source h3 { font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 1.5; } .source .s { color: var(--muted); font-size: 15px; } .source .q { color: #33342F; }
 
-  .privacy { background: var(--ink); color: var(--on-ink); text-align: center; }
-  .privacy .big { font-size: clamp(24px, 3vw, 34px); font-weight: 700; line-height: 1.45; margin: 14px auto 8px; max-width: 820px; }
-  .privacy .en { color: var(--on-ink-muted); }
-  .lock { width: 54px; height: 54px; margin: 0 auto; border-radius: 16px; display: grid; place-items: center; background: rgba(184,155,94,.14); border: 1px solid rgba(184,155,94,.35); }
+  .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 56px; margin-top: 40px; }
+  .more li { display: flex; flex-direction: column; }
+  .more .art { display: flex; align-items: center; gap: 12px; min-height: 76px; font-size: 27px; line-height: 1.5; white-space: nowrap; }
+  .more .art i { font-style: normal; font-size: .72em; color: var(--quiet); } .more .art b { font-weight: 600; color: var(--gold); }
+  .more .art .apps { display: flex; gap: 17px; color: var(--bone); } .apps svg { width: 29px; height: 29px; }
+  .more h3 { font-size: 18px; font-weight: 600; line-height: 1.55; } .more p { color: var(--quiet); font-size: 15.5px; }
+  .badge { display: inline-flex; align-items: center; gap: 9px; padding: 5px 14px 5px 10px; border-radius: 8px; background: var(--gold); color: var(--ink); font-size: 18px; font-weight: 600; }
+  .badge svg { width: 27px; height: 18px; border-radius: 3px; }
+  .unsent { display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 12px; border-radius: 8px; background: rgba(255,255,255,.2); font-size: 18px; } .unsent svg { width: 17px; height: 17px; color: var(--gold); }
+  .fine { margin-top: 52px; color: var(--quiet); font-size: 15px; }
 
-  .download { background: var(--paper); }
-  .dl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 30px; }
-  .dl .card { display: flex; flex-direction: column; gap: 10px; }
-  .dl .os { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; }
-  .dl .meta { color: var(--muted); font-size: 14px; }
-  .dl .btn.primary { align-self: flex-start; margin-top: 8px; }
-  .guide { margin-top: 4px; font-weight: 600; font-size: 15px; color: var(--ink); text-underline-offset: 3px; }
-  .dl .soon { align-self: flex-start; margin-top: 8px; padding: 10px 16px; border-radius: 12px; background: var(--paper-2); color: var(--muted); font-weight: 600; }
-  .small { font-size: 14px; color: var(--muted); max-width: 820px; }
-  .small p { margin: 0 0 12px; }
+  .walk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 44px; }
+  .walk .pic { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; height: 140px; border-radius: 2px; background: var(--ink); color: var(--bone); font-size: 21px; }
+  .walk .n { position: absolute; left: 14px; top: 10px; color: var(--gold); font: 600 22px/1.3 var(--serif); }
+  .walk p { margin-top: 14px; }
+  .mini { display: inline-flex; padding: 3px; border-radius: 9px; background: #20211E; border: 1px solid rgba(255,255,255,.16); font-size: 15px; } .mini span { padding: 4px 9px 6px; border-radius: 2px; } .mini .on { background: rgba(255,255,255,.16); box-shadow: inset 0 -3px 0 var(--gold); }
+  .walk em { margin-left: .16em; font-style: normal; color: rgba(247,244,238,.45); }
 
-  footer { background: var(--ink); color: var(--on-ink-muted); padding: 46px 0 54px; font-size: 15px; }
-  footer .row { display: flex; justify-content: space-between; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
-  footer img { height: 30px; }
-  footer p { margin: 6px 0; max-width: 620px; }
+  .privacy { padding-top: 0; }
+  .privacy .wrap > div { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 20px 72px; align-items: center; padding-top: 72px; border-top: 1px solid var(--paper-line); }
+  .privacy .big { font-size: clamp(32px, 4.2vw, 52px); }
+  .privacy a { display: inline-block; margin-top: 12px; font-weight: 600; color: var(--ink); text-underline-offset: 5px; }
 
-  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
-  .reveal.in { opacity: 1; transform: none; }
+  /* The street with the phones: no frame, it fades into the paper as prints in old books do. */
+  .soon { padding-bottom: 0; } .street { height: clamp(460px, 74vw, 1120px); margin-top: -40px; } .soon figcaption { margin-top: 0; }
+  #how { padding-top: 90px; }
 
+  /* A thank-you, if you want to. */
+  .give { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 40px; margin-top: 72px; padding: 30px 0; border-top: 1px solid var(--edge); border-bottom: 1px solid var(--edge); }
+  .give h2 { font-family: var(--serif); font-weight: 400; font-stretch: 75%; font-size: clamp(30px, 3.8vw, 46px); line-height: 1.45; } .give p { margin-top: 4px; max-width: 36em; color: var(--quiet); } .give .btn { min-width: 190px; }
+
+  /* Downloads: one list, a line for each system. */
+  .get { padding-top: 84px; }
+  .list { margin-top: 30px; border-top: 1px solid var(--edge); }
+  .list li { display: grid; grid-template-columns: 30px minmax(0, 1.2fr) minmax(0, 1fr) 190px; align-items: center; gap: 22px; min-height: 92px; padding: 16px 0; border-bottom: 1px solid var(--edge); }
+  .list svg.os { width: 28px; height: 28px; color: var(--bone); }
+  .list b { display: block; font-size: 20px; font-weight: 600; line-height: 1.5; } .list small { display: block; font-size: 15px; line-height: 1.6; color: var(--quiet); }
+  .list .ver { font-size: 15px; color: var(--quiet); }
+  .list .btn { width: 100%; min-height: 50px; padding: 0 16px; }
+  .list .later { min-height: 68px; } .list .later b { font-size: 17px; font-weight: 400; } .list .later svg.os, .list .later b, .list .when { color: var(--quiet); }
+  .list .when { grid-column: 4; text-align: center; font-size: 15px; }
+  .get .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; margin-top: 64px; }
+  .get h3 { font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.5; } .get .steps { margin-top: 10px; }
+  .get .steps li { display: grid; grid-template-columns: 22px 1fr; gap: 14px; padding: 9px 0; font-size: 17px; line-height: 1.7; }
+  .get .steps b.n { color: var(--gold); font: 600 21px/1.4 var(--serif); }
+  .get .note { margin-top: 10px; font-size: 15px; color: var(--quiet); } .get .guide { display: inline-block; margin-top: 14px; font-weight: 600; color: var(--gold); text-underline-offset: 5px; }
+
+  .night { height: clamp(420px, 70vw, 1040px); margin-top: 72px; } .get { padding-bottom: 0; }
+  footer { padding: 28px 0 40px; color: var(--quiet); font-size: 15px; }
+  footer .words { max-width: 46em; } footer .words p + p { margin-top: 12px; }
+  footer .end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 44px; } footer .end img { height: 28px; width: auto; } footer .end > span { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; } footer .flag { width: 24px; height: 16px; border-radius: 2px; }
+  footer a { min-height: 44px; display: inline-flex; align-items: center; } footer a:hover { color: var(--bone); }
+
+  /* No room for the picture beside the words: it goes under them. */
+  @media (max-width: 960px) { .land { min-height: 0; } .say-it { padding-top: 14px; } .sheet { top: auto; height: 640px; background: linear-gradient(transparent calc(100% - 330px), var(--ink) calc(100% - 230px)); } .facts { padding-top: 470px; } .sheet::before { height: 400px; } }
   @media (max-width: 900px) {
-    .hero-grid, .steps, .dl { grid-template-columns: 1fr; }
-    .hero-grid { gap: 40px; margin-top: 44px; }
-    .grid { grid-template-columns: 1fr 1fr; }
-    nav .links { display: none; }
+    .top nav { display: none; } .top { justify-content: flex-end; }
+    .words-of-ours .wrap, .swap, .source, .privacy .wrap > div, .get .cols { grid-template-columns: 1fr; gap: 32px; }
+    .more, .walk { grid-template-columns: 1fr 1fr; }
   }
-  @media (max-width: 560px) {
-    .grid { grid-template-columns: 1fr; }
-    section { padding: 68px 0; }
-    .field { font-size: 19px; }
-    .chip { font-size: 15px; padding: 6px 11px 8px; }
-    .btn { width: 100%; }
+  @media (max-width: 600px) {
+    section { padding: 72px 0; } .words-of-ours { padding: 24px 0 84px; } .privacy { padding-top: 0; } .try { padding: 48px 0 72px; }
+    .say-it { padding-top: 26px; }
+    .top { justify-content: flex-end; min-height: 60px; } .night { height: 460px; }
+    .cta { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .list li { grid-template-columns: 28px 1fr; gap: 4px 16px; padding: 20px 0; } .list li > .ver, .list li > .btn { grid-column: 2; } .list li > .btn { margin-top: 10px; }
+    .list .later { grid-template-columns: 28px 1fr auto; min-height: 60px; padding: 12px 0; } .list .when { grid-column: 3; }
+    .on-phone { display: block; } .give { grid-template-columns: 1fr; } .street { margin-top: 0; }
+    .tabs { grid-template-columns: 1fr 1fr; } .tab { min-height: 108px; padding: 14px 6px 14px; } .try-tab { min-height: 108px; } .tab .art { font-size: 17px; gap: 6px; }
+    .field { font-size: 20px; padding-left: 58px; padding-right: 12px; } .bar { left: 0; max-width: 100%; } .chip { font-size: 16px; padding-inline: 12px; }
+    .more, .walk { grid-template-columns: 1fr; } .more { gap: 30px; } .more .art { min-height: 62px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .reveal { opacity: 1; transform: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <div class="wrap">
-    <nav>
-      <a class="brand" href="#"><img src="img/wordmark-dark.png" alt="ຄໍານໍາ" width="83" height="34"><span>Lao Predictive Text</span></a>
-      <div class="links">
-        <a href="#features">ຄຸນສົມບັດ</a>
-        <a href="#how">ວິທີໃຊ້</a>
-        <a href="#download">ດາວໂຫຼດ</a>
+  <div class="sheet" id="sheet"><canvas class="oldprint" data-src="img/art/that-luang.webp?aeff978d" data-look="sun" aria-hidden="true"></canvas></div>
+  <div class="wrap land">
+    <div class="top">
+      <nav aria-label="Sections">
+        <a href="#features" data-en="What it does">ເຮັດຫຍັງໄດ້</a>
+        <a href="#how" data-en="How to use">ວິທີໃຊ້</a>
+        <a href="#download" data-en="Download">ດາວໂຫຼດ</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language · ພາສາ">
+        <button type="button" data-lang="lo" aria-pressed="true">ລາວ</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
-    </nav>
+    </div>
 
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow">Beta · ຟຣີ</div>
-        <h1>ເພື່ອການຂຽນທີ່ງ່າຍຂຶ້ນ, ຖືກຕ້ອງຫຼາຍຂຶ້ນ ແລະ ໄວຂຶ້ນ!</h1>
-        <p class="tag">Type naturally. Write beautifully.</p>
-        <p class="lead">ໂປຣແກຣມຊ່ວຍພິມພາສາລາວ ສຳລັບ Windows 10 / 11 · Mac · ຟຣີ<br><span class="en">Smart typing in Lao, English and Thai, in every app.</span></p>
-        <div class="cta">
-          <a class="btn primary js-win" href="https://github.com/FRANKKSONG/lao-predictive-text/releases/latest">
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3V5.5Zm0 13 7.5 1.1v-7H3v5.9ZM11.5 4.3 21 3v8.5h-9.5V4.3Zm0 15.4L21 21v-8.4h-9.5v7.1Z"/></svg>
-            <span>ດາວໂຫຼດ · Windows<small class="js-ver">ສຳລັບ Windows 10 / 11</small></span>
-          </a>
-          <a class="btn ghost" href="mac.html">
-            <svg width="20" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/></svg>
-            <span>Mac<small class="js-mac-hero">ໄວໆນີ້</small></span>
-          </a>
-        </div>
-        <p class="note">Windows 10 / 11 · macOS 13+ · ຟຣີ · Beta</p>
+    <div class="say-it">
+      <img class="logo" src="img/logo-ink.svg" alt="ຄໍານໍາ" width="443" height="168">
+      <h1 id="say" aria-label="ພິມລາວ ໃຫ້ສະບາຍ"><span class="kar" aria-hidden="true"><span id="say-kar"></span><span class="cur"></span></span><span class="lao" aria-hidden="true">ພິມລາວ ໃຫ້ສະບາຍ<span class="cur"></span></span></h1>
+      <p class="motto">Lao typing, in comfort</p>
+      <p class="promise" data-en="Write Lao easier, more correctly and faster, in every app on your computer. Free.">ເພື່ອການຂຽນທີ່ງ່າຍຂຶ້ນ, ຖືກຕ້ອງຫຼາຍຂຶ້ນ ແລະ ໄວຂຶ້ນ! ໃຊ້ໄດ້ທຸກແອັບໃນ<wbr>ຄອມ⁠ພິວ⁠ເຕີ. ຟຣີ.</p>
+      <div class="cta">
+        <a class="btn solid js-win" id="cta-win" href="https://github.com/FRANKKSONG/lao-predictive-text/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.500v8.500H3zM12.500 3H21v8.500h-8.500zM3 12.500h8.500V21H3zM12.500 12.500H21V21h-8.500z"/></svg><span data-en="Download for Windows">ດາວໂຫຼດ Windows</span></a>
+        <a class="btn" id="cta-mac" href="mac.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/></svg><span data-en="Download for Mac">ດາວໂຫຼດ Mac</span></a>
       </div>
-
-      <div class="demo" aria-label="Demo">
-        <span class="label" id="demo-label">Karaoke → ລາວ</span>
-        <div class="bar" id="bar"></div>
-        <div class="field" id="field"><span id="done" class="done"></span><span id="typed"></span><span class="caret"></span><span id="ghost" class="ghost"></span></div>
-        <div class="keys"><span class="key" id="key"></span><span id="key-note"></span></div>
-      </div>
+    </div>
+    <div class="facts">
+      <p data-en="No ads and no account. For Windows 10 and 11, and macOS 13 or newer.">ບໍ່ມີໂຄສະນາ, ບໍ່ຕ້ອງສ້າງບັນຊີ. ສຳລັບ Windows 10, 11 ແລະ macOS 13 ຂຶ້ນໄປ.</p>
+      <p data-en="iPhone is in development. Linux and Android are coming soon.">iPhone ກຳລັງພັດທະນາ. Linux ແລະ Android ໄວໆນີ້.</p>
+      <p class="on-phone" data-en="On a phone? Open this page on your computer to install it.">ໃຊ້ໂທລະສັບຢູ່ບໍ່? ເປີດໜ້ານີ້ໃນຄອມພິວເຕີ ເພື່ອຕິດຕັ້ງ.</p>
+      <p class="plate" data-en="Pha That Luang, Vientiane, 1867">ພະທາດຫຼວງ, ວຽງຈັນ, 1867</p>
     </div>
   </div>
 </header>
 
-<section class="why">
-  <div class="wrap reveal">
-    <div class="eyebrow">Why</div>
-    <h2>Karaoke → ລາວ</h2>
-    <p class="intro">ຄົນລາວ Gen Z ແລະ Millennial ຫຼາຍຄົນ ຮຽນພິມມາຕັ້ງແຕ່ນ້ອຍດ້ວຍພາສາ karaoke. Application ນີ້ຈຶ່ງຈະເຂົ້າມາຊ່ວຍໃຫ້ທຸກຄົນພິມແບບທີ່ເຄີຍພິມ ແຕ່ໄວຂຶ້ນ ແລະ ຖືກຕ້ອງຂຶ້ນ.</p>
-    <p class="intro en">Many Lao people learned to type Lao with English letters ("karaoke"). Keep typing the way you always have; it becomes correct Lao as you type.</p>
-    <div class="quote">ຫຼັກການຂຽນ ອີງໃສ່ປຶ້ມ &quot;ໄວຍາກອນລາວປັດຈຸບັນ — ພາກອັກຂະຫຼະວິທີ&quot; (2022) ຂອງ ສະຖາບັນຄົ້ນຄວ້າວິທະຍາສາດການສຶກສາ, ກະຊວງສຶກສາທິການ ແລະ ກິລາ. ສ່ວນຄຳສັບຫຼາຍຄຳ ຂ້ອຍແກ້ເອງດ້ວຍຄວາມຮູ້ທີ່ຍັງມີຈຳກັດ, ຂໍອະໄພລ່ວງໜ້າ ຖ້າມີບ່ອນໃດຜິດ.</div>
+<section class="try" id="features">
+  <div class="wrap">
+      <div class="demo" id="demo">
+        <div class="stage">
+          <div class="bar" id="bar" role="listbox" aria-label="ຄຳແນະນຳ"></div>
+          <div class="field" id="field"><span class="tile"><img src="img/icon-180.png" alt="" width="36" height="36" style="border-radius:9px"></span><span id="done" class="done"></span><span id="typed"></span><span class="caret" id="caret"></span><span id="ghost" class="ghost"></span><span id="after" class="after"></span><div class="tryarea" id="tryarea" hidden><div class="mirror" aria-hidden="true"><span id="m-text"></span><span id="m-ghost" class="ghost"></span></div><textarea id="try" rows="1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type karaoke or Lao"></textarea></div></div>
+        </div>
+        <div class="guide-row" aria-live="polite"><span class="step" id="step"></span><span class="key" id="key"></span><span class="cap" id="cap"></span><span class="try-tools" id="try-tools" hidden><button type="button" id="try-copy">ກັອບປີ້</button><button type="button" id="try-clear">ລຶບທັງໝົດ</button></span></div>
+        <p class="light-note" id="light-note" hidden></p>
+        <div class="tabs" id="tabs"></div>
+      </div>
   </div>
 </section>
 
-<section class="features" id="features">
-  <div class="wrap reveal">
-    <div class="eyebrow">Features</div>
-    <h2>ຄຸນສົມບັດ</h2>
-    <ul class="grid">
-          <li>ພິມ karaoke ໄດ້ພາສາລາວ: larb → ລາບ, khuen nee jao warng br → ຄືນນີ້ເຈົ້າຫວ່າງບໍ່</li>
-          <li>ມັນເຂົ້າໃຈທັງປະໂຫຍກ ແລະ ຮຽນຮູ້ຄຳຂອງທ່ານ</li>
-          <li>ຄຳອັງກິດ ຢູ່ເປັນອັງກິດ: kh mak application nee → ຂ້ອຍມັກ application ນີ້</li>
-          <li>ແນະນຳຄຳລາວ ໃນຂະນະພິມ: ພິມ ປະເທ ກໍໄດ້ ປະເທດລາວ, ແລະ ເຕີມຄຳໃຫ້ (ຕົວໜັງສືສີເທົາ)</li>
-          <li>ແກ້ ໄ / ໃ ໃຫ້ທັນທີ: ຂອບໄຈ → ຂອບໃຈ, ໃປ → ໄປ</li>
-          <li>ກວດຄຳສະກົດລາວ: ຜູ່ໃຫຍ່ → ຜູ້ໃຫຍ່</li>
-          <li>ແປ້ນພິມລາວ: ກົດ ↑↑ ເລືອກໄມ້ເອກ ໄມ້ໂທ, ກົດ Shift ຄ້າງໄວ້ ພິມຕົວເລກ ແລະ ເຄື່ອງໝາຍ</li>
-          <li>ລືມປ່ຽນແປ້ນພິມ? ແກ້ເປັນອັງກິດໃຫ້</li>
-          <li>ລວຍ2 → ລວຍໆ</li>
-          <li>Ctrl+Z ກັບຄືນເປັນ karaoke ໄດ້</li>
-          <li>ຊ່ວຍພິມພາສາອັງກິດ ແລະ ພາສາໄທ ນຳ</li>
-          <li>ໃຊ້ໄດ້ທຸກແອັບ: Messenger, WhatsApp, Facebook, Chrome, Word…</li>
-          <li>ສິ່ງທີ່ທ່ານພິມ ຢູ່ໃນເຄື່ອງຂອງທ່ານເທົ່ານັ້ນ, ບໍ່ສົ່ງໄປໃສ</li>
-          <li>ອັບເດດເອງ: ມີເວີຊັນໃໝ່ ມັນຈະຖາມທ່ານກ່ອນ</li>
+<section class="words-of-ours">
+  <div class="wrap">
+    <img src="img/logo.svg" alt="ຄໍານໍາ" width="443" height="168">
+    <div>
+      <p data-en="A language lives as long as we write it.">ພາສາຈະຍັງຢູ່ ຕາບໃດທີ່ພວກເຮົາຍັງຂຽນ.</p>
+      <p data-en="Our grandparents kept Lao on palm leaves. Today we keep it in every message we type.">ປູ່ຍ່າຕາຍາຍ ຮັກສາພາສາລາວໄວ້ໃນໃບລານ. ມື້ນີ້ ພວກເຮົາຮັກສາໄວ້ ໃນທຸກຂໍ້ຄວາມທີ່ພິມ.</p>
+      <p data-en="We make ຄຳນຳ so that typing Lao is easy and correct, and so the next generation can still read and write its own language.">ພວກເຮົາສ້າງ ຄຳນຳ ເພື່ອໃຫ້ການພິມລາວ ງ່າຍ ແລະ ຖືກຕ້ອງ, ແລະ ໃຫ້ຄົນລຸ້ນຕໍ່ໄປ ຍັງອ່ານ ແລະ ຂຽນພາສາຂອງຕົນໄດ້.</p>
+      <p data-en="ຄຳນຳ means the first page of a book. We write the next pages together.">ຄຳນຳ ແມ່ນໜ້າທຳອິດຂອງປຶ້ມ. ໜ້າຕໍ່ໄປ ພວກເຮົາຂຽນນຳກັນ.</p>
+    </div>
+  </div>
+</section>
+
+<div class="edge" aria-hidden="true"></div>
+<section class="paper" id="why">
+  <div class="wrap">
+    <div class="swap">
+      <div>
+        <h2 class="big" data-en="Type karaoke, get Lao">ພິມ karaoke ໄດ້ພາສາລາວ</h2>
+        <p class="lead" data-en="Many Lao people learned to type Lao with English letters (&quot;karaoke&quot;). Keep typing the way you always have; it becomes correct Lao as you type.">ຄົນລາວ Gen Z ແລະ Millennial ຫຼາຍຄົນ ຮຽນພິມມາຕັ້ງແຕ່ນ້ອຍດ້ວຍພາສາ karaoke. Application ນີ້ຈຶ່ງຈະເຂົ້າມາຊ່ວຍໃຫ້ທຸກຄົນພິມແບບທີ່ເຄີຍພິມ ແຕ່ໄວຂຶ້ນ ແລະ ຖືກຕ້ອງຂຶ້ນ.</p>
+        <p class="from">khoi huk phasa lao</p>
+        <p class="to">ຂ້ອຍຮັກພາສາລາວ<span class="cur"></span></p>
+      </div>
+      <figure>
+        <div class="plate-pic"><canvas class="oldprint" data-src="img/art/wat-phra-keo.webp?acc770a4" data-look="plate" aria-hidden="true"></canvas></div>
+        <figcaption data-en="Wat Phra Keo, Vientiane, 1867, with a computer added">ວັດພະແກ້ວ, ວຽງຈັນ, 1867, ເພີ່ມຄອມພິວເຕີໃສ່</figcaption>
+      </figure>
+    </div>
+    <div class="source">
+      <div><h3>ໄວຍາກອນລາວປັດຈຸບັນ</h3><p class="s" data-en="Modern Lao Grammar: Orthography, 2022">ພາກອັກຂະຫຼະວິທີ, 2022</p></div>
+      <p class="q" data-en="The spelling rules follow the book &quot;Modern Lao Grammar: Orthography&quot; (2022) by the Research Institute for Educational Sciences, Ministry of Education and Sports. I corrected many words myself, with knowledge that is still limited, so I apologise in advance for any mistakes.">ຫຼັກການຂຽນ ອີງໃສ່ປຶ້ມ &quot;ໄວຍາກອນລາວປັດຈຸບັນ — ພາກອັກຂະຫຼະວິທີ&quot; (2022) ຂອງ ສະຖາບັນຄົ້ນຄວ້າວິທະຍາສາດການສຶກສາ, ກະຊວງສຶກສາທິການ ແລະ ກິລາ. ສ່ວນຄຳສັບຫຼາຍຄຳ ຂ້ອຍແກ້ເອງດ້ວຍຄວາມຮູ້ທີ່ຍັງມີຈຳກັດ, ຂໍອະໄພລ່ວງໜ້າ ຖ້າມີບ່ອນໃດຜິດ.</p>
+    </div>
+  </div>
+</section>
+<div class="edge down" aria-hidden="true"></div>
+
+<section>
+  <div class="wrap">
+    <h2 class="big" data-en="It learns how you write">ຮຽນຮູ້ວິທີຂຽນຂອງທ່ານ</h2>
+    <p class="lead" data-en="The more you use it, the better it knows your words, your names and your shortcuts.">ຍິ່ງໃຊ້ ຍິ່ງຮູ້ຈັກຄຳ, ຊື່ ແລະ ຕົວຫຍໍ້ຂອງທ່ານ.</p>
+    <ul class="more">
+      <li><div class="art"><i>haeng</i><i>→</i><b>ແຫ້ງ</b></div><h3 data-en="Teach it your words">ສອນຄຳຂອງທ່ານໃຫ້ໂປຣແກຣມ</h3><p data-en="Not the Lao you meant? Teach it once and it comes first next time.">ບໍ່ແມ່ນຄຳລາວທີ່ທ່ານຕ້ອງການບໍ່? ສອນພຽງເທື່ອດຽວ, ເທື່ອໜ້າຄຳນັ້ນຈະຂຶ້ນກ່ອນ.</p></li>
+      <li><div class="art"><i>h y u</i><i>→</i><b>ເຮັດຫຍັງຢູ່</b></div><h3 data-en="Chat shortcuts">ຕົວຫຍໍ້ໃນແຊັດ</h3><p data-en="It knows h, y, u, kh, ph and more.">ຮູ້ຈັກ h, y, u, kh, ph ແລະ ອີກຫຼາຍຄຳ.</p></li>
+      <li><div class="art"><i>ຜູ່ໃຫຍ່</i><i>→</i><b>ຜູ້ໃຫຍ່</b></div><h3 data-en="Checks Lao spelling">ກວດການສະກົດລາວ</h3><p data-en="A misspelt word gets its fix in the bar, following the Lao grammar book.">ຄຳທີ່ຜິດ ຈະມີທາງແກ້ຢູ່ໃນແຖບ, ຕາມຫຼັກໄວຍາກອນລາວ.</p></li>
+      <li><div class="art"><span class="badge"><svg viewBox="0 0 27 18" aria-hidden="true"><path fill="#CE1126" d="M0 0h27v18H0z"/><path fill="#002868" d="M0 4.5h27v9H0z"/><circle cx="13.5" cy="9" r="3.6" fill="#fff"/></svg>ລາວ</span></div><h3 data-en="Shows your keyboard">ສະແດງແປ້ນພິມທີ່ໃຊ້</h3><p data-en="Switch language and a small label tells you which keyboard is on.">ເມື່ອປ່ຽນພາສາ, ປ້າຍນ້ອຍຈະບອກວ່າໃຊ້ແປ້ນພິມໃດຢູ່.</p></li>
+      <li><div class="art"><span class="unsent"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5l3 3L5 14H2v-3z"/><path d="M9 4l3 3"/></svg>ຢູ່ໃສແລ້ວ…</span></div><h3 data-en="Reminds you to send">ແຈ້ງເຕືອນຂໍ້ຄວາມ</h3><p data-en="Typed a message and forgot to send it? It reminds you.">ພິມຂໍ້ຄວາມແລ້ວລືມສົ່ງບໍ່? ໂປຣແກຣມຈະແຈ້ງເຕືອນທ່ານ.</p></li>
+      <li><div class="art"><kbd>↑</kbd><kbd>↑</kbd><i>→</i><b>ກ່ ກ້</b></div><h3 data-en="Easy tone marks">ວັນນະຍຸດ ງ່າຍໆ</h3><p data-en="On the Lao keyboard, press ↑↑ to pick a tone mark. Hold Shift for numbers and symbols.">ໃນແປ້ນພິມລາວ ກົດ ↑↑ ເພື່ອເລືອກໄມ້ເອກ ໄມ້ໂທ. ກົດ Shift ຄ້າງໄວ້ ເພື່ອພິມຕົວເລກ ແລະ ເຄື່ອງໝາຍ.</p></li>
+      <li><div class="art"><i>ລວຍ2</i><i>→</i><b>ລວຍໆ</b></div><h3 data-en="ໆ made easy">ໄມ້ຍົກ ງ່າຍໆ</h3><p data-en="Type 2 after the word.">ພິມເລກ 2 ຫຼັງຄຳ.</p></li>
+      <li><div class="art"><kbd>Ctrl</kbd><kbd>Z</kbd><i>→</i><b>larb</b></div><h3 data-en="Back to karaoke">ກັບຄືນເປັນ karaoke</h3><p data-en="Ctrl+Z gives you back what you typed.">Ctrl+Z ກັບຄືນເປັນ karaoke ໄດ້.</p></li>
+      <li><div class="art"><span class="apps"><svg viewBox="0 0 24 24" role="img" aria-label="Messenger"><title>Messenger</title><path fill="currentColor" d="M.001 11.639C.001 4.949 5.241 0 12.001 0S24 4.95 24 11.639c0 6.689-5.24 11.638-12 11.638-1.21 0-2.38-.16-3.47-.46a.96.96 0 00-.64.05l-2.39 1.05a.96.96 0 01-1.35-.85l-.07-2.14a.97.97 0 00-.32-.68A11.39 11.389 0 01.002 11.64zm8.32-2.19l-3.52 5.6c-.35.53.32 1.139.82.75l3.79-2.87c.26-.2.6-.2.87 0l2.8 2.1c.84.63 2.04.4 2.6-.48l3.52-5.6c.35-.53-.32-1.13-.82-.75l-3.79 2.87c-.25.2-.6.2-.86 0l-2.8-2.1a1.8 1.8 0 00-2.61.48z"/></svg><svg viewBox="0 0 24 24" role="img" aria-label="WhatsApp"><title>WhatsApp</title><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><svg viewBox="0 0 24 24" role="img" aria-label="Facebook"><title>Facebook</title><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><svg viewBox="0 0 24 24" role="img" aria-label="Word"><title>Word</title><path fill="currentColor" d="M23.004 1.5q.41 0 .703.293t.293.703v19.008q0 .41-.293.703t-.703.293H6.996q-.41 0-.703-.293T6 21.504V18H.996q-.41 0-.703-.293T0 17.004V6.996q0-.41.293-.703T.996 6H6V2.496q0-.41.293-.703t.703-.293zM6.035 11.203l1.442 4.735h1.64l1.57-7.876H9.036l-.937 4.653-1.325-4.5H5.38l-1.406 4.523-.938-4.675H1.312l1.57 7.874h1.641zM22.5 21v-3h-15v3zm0-4.5v-3.75H12v3.75zm0-5.25V7.5H12v3.75zm0-5.25V3h-15v3Z"/></svg><svg viewBox="0 0 24 24" role="img" aria-label="Excel"><title>Excel</title><path fill="currentColor" d="M23 1.5q.41 0 .7.3.3.29.3.7v19q0 .41-.3.7-.29.3-.7.3H7q-.41 0-.7-.3-.3-.29-.3-.7V18H1q-.41 0-.7-.3-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h5V2.5q0-.41.3-.7.29-.3.7-.3zM6 13.28l1.42 2.66h2.14l-2.38-3.87 2.34-3.8H7.46l-1.3 2.4-.05.08-.04.09-.64-1.28-.66-1.29H2.59l2.27 3.82-2.48 3.85h2.16zM14.25 21v-3H7.5v3zm0-4.5v-3.75H12v3.75zm0-5.25V7.5H12v3.75zm0-5.25V3H7.5v3zm8.25 15v-3h-6.75v3zm0-4.5v-3.75h-6.75v3.75zm0-5.25V7.5h-6.75v3.75zm0-5.25V3h-6.75v3Z"/></svg></span></div><h3 data-en="Works in every app">ໃຊ້ໄດ້ທຸກແອັບ</h3><p data-en="It types straight into the app. No copy and paste.">ພິມລົງໃນແອັບໂດຍກົງ. ບໍ່ຕ້ອງກັອບປີ້ ວາງ.</p></li>
     </ul>
+    <p class="fine" data-en="The Windows version has all of this. The Mac version is newer, and some of it is still on the way.">ເວີຊັນ Windows ມີຄົບທຸກຢ່າງ. ເວີຊັນ Mac ຍັງໃໝ່, ບາງຢ່າງກຳລັງຈະຕາມມາ.</p>
   </div>
 </section>
 
-<section id="how">
-  <div class="wrap reveal">
-    <div class="steps">
-      <div class="card">
-        <div class="eyebrow">How to use</div>
-        <h3>ວິທີໃຊ້</h3>
-        <ol class="num">
-          <li>ພິມຕາມປົກກະຕິ (ພາສາລາວ ຫຼື karaoke)</li>
-          <li>ແຖບຄຳແນະນຳຈະຂຶ້ນມາໃກ້ໆບ່ອນທີ່ພິມ</li>
-          <li>ກົດ ↑ (ຫຼື ↓ ຖ້າແຖບຢູ່ລຸ່ມ) ແລ້ວ Space ເພື່ອເລືອກ</li>
-          <li>ຕົວໜັງສືສີເທົາ: ກົດ → ເພື່ອເອົາ</li>
+<div class="edge" aria-hidden="true"></div>
+<section class="paper soon">
+  <div class="wrap">
+    <h2 class="big" data-en="Coming to iPhone">ໄວໆນີ້ ໃນ iPhone</h2>
+    <p class="lead" data-en="The same Lao typing, on the phone in your pocket. In development.">ພິມລາວໄດ້ຄືກັນ ໃນໂທລະສັບຂອງທ່ານ. ກຳລັງພັດທະນາ.</p>
+  </div>
+  <figure>
+    <div class="street"><canvas class="oldprint" data-src="img/art/street.webp?bc0cc904" data-look="street" role="img" aria-label="Two phones with the ຄໍານໍາ keyboard, on a street in Luang Prabang drawn in 1867"></canvas></div>
+    <figcaption class="wrap" data-en="Luang Prabang, 1867, with phones added">ຫຼວງພະບາງ, 1867, ເພີ່ມໂທລະສັບໃສ່</figcaption>
+  </figure>
+</section>
+<section class="paper" id="how">
+  <div class="wrap">
+    <h2 class="big" data-en="How to use">ວິທີໃຊ້</h2>
+    <ol class="walk">
+      <li><div class="pic" aria-hidden="true"><span class="n">1</span><span>khob jai<span class="cur"></span></span></div><p data-en="Type as usual, Lao or karaoke.">ພິມຕາມປົກກະຕິ, ພາສາລາວ ຫຼື karaoke.</p></li>
+      <li><div class="pic" aria-hidden="true"><span class="n">2</span><span class="mini"><span class="on">ຂອບໃຈ</span><span>ຂອບໃຈຫຼາຍ</span></span></div><p data-en="The suggestion bar appears next to where you type.">ແຖບຄຳແນະນຳ ຈະຂຶ້ນມາໃກ້ໆ ບ່ອນທີ່ພິມ.</p></li>
+      <li><div class="pic" aria-hidden="true"><span class="n">3</span><kbd>↑</kbd><kbd>Space</kbd></div><p data-en="Press ↑ (or ↓ if the bar is below), then Space to pick.">ກົດ ↑ (ຫຼື ↓ ຖ້າແຖບຢູ່ລຸ່ມ) ແລ້ວ Space ເພື່ອເລືອກ.</p></li>
+      <li><div class="pic" aria-hidden="true"><span class="n">4</span><span>ສະບ<span class="cur"></span><em>າຍດີ</em></span><kbd>→</kbd></div><p data-en="Grey text: press → to take it.">ຕົວໜັງສືສີເທົາ: ກົດ → ເພື່ອເອົາ.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="paper privacy">
+  <div class="wrap"><div>
+    <h2 class="big" data-en="Your sentences stay on your computer">ປະໂຫຍກທີ່ທ່ານພິມ ຢູ່ໃນເຄື່ອງຂອງທ່ານເທົ່ານັ້ນ</h2>
+    <div><p data-en="If you say yes, it shares only the karaoke words you pick (khod → ໂຄດ), so it gets better for everyone. It's off until then.">ຖ້າທ່ານຕົກລົງ, ໂປຣແກຣມຈະແບ່ງປັນແຕ່ຄຳ karaoke ທີ່ທ່ານເລືອກ (khod → ໂຄດ) ເພື່ອໃຫ້ດີຂຶ້ນສຳລັບທຸກຄົນ. ການແບ່ງປັນປິດຢູ່ ຈົນກວ່າທ່ານຈະຕົກລົງ.</p>
+    <a href="sharing.html" data-en="See exactly what is shared">ເບິ່ງວ່າແບ່ງປັນຫຍັງແດ່</a></div>
+  </div></div>
+</section>
+
+<div class="edge down" aria-hidden="true"></div>
+<section class="get" id="download">
+  <div class="wrap">
+    <h2 class="big" data-en="Download it free">ດາວໂຫຼດຟຣີ</h2>
+    <ul class="list">
+      <li><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.500v8.500H3zM12.500 3H21v8.500h-8.500zM3 12.500h8.500V21H3zM12.500 12.500H21V21h-8.500z"/></svg><div><b id="os-win">Windows</b><small data-en="Windows 10 and 11">Windows 10 ແລະ 11</small></div><span class="ver js-ver"></span><a class="btn solid js-win" id="dl-win" aria-labelledby="dl-win os-win" href="https://github.com/FRANKKSONG/lao-predictive-text/releases/latest" data-en="Download">ດາວໂຫຼດ</a></li>
+      <li><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/></svg><div><b id="os-mac">Mac</b><small data-en="macOS 13 or newer">macOS 13 ຂຶ້ນໄປ</small></div><span class="ver js-mac-hero"></span><a class="btn js-mac" id="dl-mac" aria-labelledby="dl-mac os-mac" href="mac.html" data-en="Download">ດາວໂຫຼດ</a></li>
+      <li class="later"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 5.2h3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><b>iPhone</b><span class="when" data-en="In development">ກຳລັງພັດທະນາ</span></li>
+      <li class="later"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c-2.5 0-3.9 1.9-3.9 4.4 0 2.4-.3 3.3-1.5 5.1-1.2 1.8-2 3.6-1.7 5.6l2.4 2.9c1.300.9 2.900 1.300 4.700 1.300s3.400-.4 4.700-1.300l2.400-2.900c.3-2-.5-3.800-1.700-5.600-1.200-1.800-1.500-2.700-1.500-5.100 0-2.500-1.400-4.400-3.900-4.400Z"/><path fill="#10110F" d="M12 10.200c-1.900 1.300-3.500 3.500-3.500 6 0 2.300 1.500 3.600 3.500 3.600s3.500-1.300 3.500-3.600c0-2.500-1.600-4.700-3.500-6Z"/><circle cx="10.400" cy="6.500" r=".9" fill="#10110F"/><circle cx="13.600" cy="6.500" r=".9" fill="#10110F"/><path fill="#10110F" d="M10.600 8.300h2.800L12 9.800Z"/></svg><b>Linux</b><span class="when" data-en="Coming soon">ໄວໆນີ້</span></li>
+      <li class="later"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.500 17.500a9.500 9.500 0 0 1 19 0Z"/><path d="M6.300 5.300 8.400 9M17.700 5.300 15.600 9" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/><circle cx="8" cy="13.600" r="1.100" fill="#10110F"/><circle cx="16" cy="13.600" r="1.100" fill="#10110F"/></svg><b>Android</b><span class="when" data-en="Coming soon">ໄວໆນີ້</span></li>
+    </ul>
+    <div class="cols">
+      <div>
+        <h3 data-en="Install on Windows">ຕິດຕັ້ງໃນ Windows</h3>
+        <ol class="steps">
+          <li><b class="n">1</b><span data-en="Download, then open the PredictiveText-Setup file.">ດາວໂຫຼດ ແລ້ວເປີດໄຟລ໌ PredictiveText-Setup.</span></li>
+          <li><b class="n">2</b><span data-en="If Windows says &quot;Windows protected your PC&quot;: click More info, then Run anyway.">ຖ້າ Windows ຂຶ້ນວ່າ "Windows protected your PC": ກົດ More info ແລ້ວກົດ Run anyway.</span></li>
+          <li><b class="n">3</b><span data-en="Click Install, then Yes.">ກົດ ຕິດຕັ້ງ ແລ້ວກົດ Yes.</span></li>
         </ol>
+        <p class="note" data-en="Windows warns because the app is new and doesn't know the maker yet. Download it only from this page.">Windows ເຕືອນ ຍ້ອນວ່າແອັບນີ້ຍັງໃໝ່ ແລະ ຍັງບໍ່ຮູ້ຈັກຜູ້ພັດທະນາ. ໃຫ້ດາວໂຫຼດ ຈາກໜ້ານີ້ເທົ່ານັ້ນ.</p>
       </div>
-      <div class="card">
-        <div class="eyebrow">Install · Windows</div>
-        <h3>ວິທີຕິດຕັ້ງ</h3>
-        <ol class="num">
-          <li>ເປີດໄຟລ໌ PredictiveText-Setup</li>
-          <li>ຖ້າ Windows ຂຶ້ນວ່າ &quot;Windows protected your PC&quot;: ກົດ More info → Run anyway</li>
-          <li>ກົດ ຕິດຕັ້ງ → Yes</li>
+      <div>
+        <h3 data-en="Install on Mac">ຕິດຕັ້ງໃນ Mac</h3>
+        <ol class="steps">
+          <li><b class="n">1</b><span data-en="Download, then drag the app into Applications.">ດາວໂຫຼດ ແລ້ວລາກແອັບໃສ່ Applications.</span></li>
+          <li><b class="n">2</b><span data-en="macOS stops it the first time: open System Settings, Privacy &amp; Security, and click Open Anyway.">macOS ຈະກັ້ນໄວ້ເທື່ອທຳອິດ: ເປີດ System Settings, Privacy &amp; Security ແລ້ວກົດ Open Anyway.</span></li>
+          <li><b class="n">3</b><span data-en="Turn on Accessibility when the app asks.">ເປີດ Accessibility ເມື່ອແອັບຖາມ.</span></li>
         </ol>
-        <a class="guide" href="mac.html">Mac: the install steps in 7 pictures →</a>
+        <a class="guide" href="mac.html" data-en="See the Mac steps in 7 pictures">ເບິ່ງວິທີຕິດຕັ້ງໃນ Mac ເປັນຮູບ 7 ຮູບ</a>
       </div>
     </div>
   </div>
-</section>
-
-<section class="privacy">
-  <div class="wrap reveal">
-    <div class="lock"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#D9C69C" stroke-width="1.8" stroke-linecap="round" d="M7 10V7.5a5 5 0 0 1 10 0V10M5.5 10h13v10h-13z"/></svg></div>
-    <p class="big">ສິ່ງທີ່ທ່ານພິມ ຢູ່ໃນເຄື່ອງຂອງທ່ານເທົ່ານັ້ນ, ບໍ່ສົ່ງໄປໃສ</p>
-    <p class="en">What you type stays on your computer. It's never sent anywhere.</p>
-  </div>
-</section>
-
-<section class="download" id="download">
-  <div class="wrap reveal">
-    <div class="eyebrow">Download</div>
-    <h2>ດາວໂຫຼດ</h2>
-    <div class="dl">
-      <div class="card">
-        <div class="os"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3V5.5Zm0 13 7.5 1.1v-7H3v5.9ZM11.5 4.3 21 3v8.5h-9.5V4.3Zm0 15.4L21 21v-8.4h-9.5v7.1Z"/></svg>Windows</div>
-        <div class="meta js-meta">ສຳລັບ Windows 10 / 11 · ຟຣີ</div>
-        <a class="btn primary js-win" href="https://github.com/FRANKKSONG/lao-predictive-text/releases/latest">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg>
-          <span>ດາວໂຫຼດ<small class="js-ver2">PredictiveText-Setup.exe</small></span>
-        </a>
-      </div>
-      <div class="card">
-        <div class="os"><svg width="22" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/></svg>Mac</div>
-        <div class="meta">macOS 13+ · Apple chip &amp; Intel · ຟຣີ · Beta</div>
-        <a class="btn primary js-mac" hidden>
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg>
-          <span>ດາວໂຫຼດ<small class="js-mac-ver">LaoPredictiveText-Mac.dmg</small></span>
-        </a>
-        <span class="soon js-mac-soon">ໄວໆນີ້</span>
-        <a class="guide" href="mac.html">How to install on Mac, in 7 pictures →</a>
-      </div>
-    </div>
-    <div class="small" style="margin-top:34px">
-      <p>ນີ້ເປັນເວີຊັນທົດລອງ (Beta) ທີ່ຂ້ອຍເຮັດເອງ, ບໍ່ແມ່ນ application ຈາກບໍລິສັດໃຫຍ່. ບາງຢ່າງອາດຜິດພາດ ຫຼື ຍັງບໍ່ລຽບຮ້ອຍ. ແຕ່ຈຸດປະສົງຂອງ application ນີ້ຄືຢາກໃຫ້ການຂຽນພາສາລາວໃນໂລກດິຈິຕອນ ຖືກຕ້ອງ ແລະ ງ່າຍຂຶ້ນ, ແລະ ຢາກໃຫ້ຄົນລາວຫັນມາສົນໃຈການຂຽນພາສາລາວທີ່ສວຍງາມຂອງພວກເຮົາໃຫ້ຖືກຕ້ອງຫຼາຍຂຶ້ນ.</p>
-      <p>ກຳລັງມາ: ຄີບອດ ຄໍານໍາ ສຳລັບ iOS ແລະ Android, ແລະ ເວີຊັນ Mac ໄວໆນີ້</p>
+  <div class="wrap">
+    <div class="give" id="give" hidden>
+      <div><h2 data-en="Support ຄຳນຳ">ສະໜັບສະໜູນ ຄຳນຳ</h2><p data-en="It is free and has no ads. If it helps you, you can help it grow.">ໂປຣແກຣມນີ້ ຟຣີ ແລະ ບໍ່ມີໂຄສະນາ. ຖ້າເປັນປະໂຫຍດສຳລັບທ່ານ, ທ່ານສາມາດຊ່ວຍສະໜັບສະໜູນໄດ້.</p></div>
+      <a class="btn solid" href="donate.html" data-en="Donate">ບໍລິຈາກ</a>
     </div>
   </div>
+  <div class="night"><canvas class="oldprint" data-src="img/art/bassac.webp?a059818d" data-look="night" aria-hidden="true"></canvas></div>
 </section>
 
 <footer>
-  <div class="wrap row">
-    <div>
-      <img src="img/wordmark-dark.png" alt="ຄໍານໍາ" width="74" height="30">
-      <p>ມາຊ່ວຍທົດລອງ Beta ແລະ ມາຮ່ວມກັນປ່ຽນການພິມພາສາລາວ.</p>
+  <div class="wrap">
+    <div class="words">
+      <p data-en="This is a test (beta) version I made myself, not an app from a big company. Some things may go wrong or still be rough. But the goal of this app is to make writing Lao in the digital world correct and easier, and to bring Lao people back to writing our beautiful language correctly.">ນີ້ເປັນເວີຊັນທົດລອງ (Beta) ທີ່ຂ້ອຍເຮັດເອງ, ບໍ່ແມ່ນ application ຈາກບໍລິສັດໃຫຍ່. ບາງຢ່າງອາດຜິດພາດ ຫຼື ຍັງບໍ່ລຽບຮ້ອຍ. ແຕ່ຈຸດປະສົງຂອງ application ນີ້ຄືຢາກໃຫ້ການຂຽນພາສາລາວໃນໂລກດິຈິຕອນ ຖືກຕ້ອງ ແລະ ງ່າຍຂຶ້ນ, ແລະ ຢາກໃຫ້ຄົນລາວຫັນມາສົນໃຈການຂຽນພາສາລາວທີ່ສວຍງາມຂອງພວກເຮົາໃຫ້ຖືກຕ້ອງຫຼາຍຂຶ້ນ.</p>
+      <p data-en="Help test the beta, and let's change how Lao is typed, together.">ມາຊ່ວຍທົດລອງ Beta ແລະ ມາຮ່ວມກັນປ່ຽນການພິມພາສາລາວ.</p>
+      <p data-en="The old pictures were drawn in Laos in 1866 to 1868 by Louis Delaporte. The last one is a river festival in Champasak.">ຮູບເກົ່າໃນໜ້ານີ້ ແຕ້ມຢູ່ລາວ ໃນປີ 1866 ຫາ 1868 ໂດຍ Louis Delaporte. ຮູບສຸດທ້າຍ ແມ່ນງານບຸນແຄມຂອງ ທີ່ຈຳປາສັກ.</p>
     </div>
-    <div>
-      <p>ຄໍານໍາ · Lao Predictive Text</p>
-      <p>© <span id="year">2026</span></p>
+    <div class="end">
+      <img src="img/wordmark-dark.png" alt="ຄໍານໍາ" width="69" height="28">
+      <span><span>Lao Predictive Text © <span id="year">2026</span></span><svg class="flag" viewBox="0 0 27 18" role="img" aria-label="Laos"><path fill="#CE1126" d="M0 0h27v18H0z"/><path fill="#002868" d="M0 4.5h27v9H0z"/><circle cx="13.5" cy="9" r="3.6" fill="#fff"/></svg></span>
+      <a href="sharing.html" data-en="What is shared">ແບ່ງປັນຫຍັງແດ່</a>
+      <a href="https://github.com/FRANKKSONG/lao-predictive-text-releases">GitHub</a>
     </div>
   </div>
 </footer>
@@ -317,6 +437,8 @@
   const repos = ["FRANKKSONG/lao-predictive-text-releases", "FRANKKSONG/lao-predictive-text"];
   const asset = /^PredictiveText-Setup-.*\.exe$/i;
   const parts = t => (t.match(/\d+/g) || []).map(Number);
+  // Text that reads the same in both languages (a version number): the language switch leaves it alone.
+  const fixed = (el, text) => { el.textContent = text; el.removeAttribute("data-en"); delete el.dataset.lo; };
   const newer = (a, b) => { const x = parts(a), y = parts(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
   Promise.all(repos.map(r => fetch(`https://api.github.com/repos/${r}/releases?per_page=20`).then(x => x.ok ? x.json() : []).catch(() => [])))
     .then(lists => {
@@ -329,8 +451,8 @@
       if (!best) return;
       const mb = (best.size / 1048576).toFixed(1) + " MB";
       document.querySelectorAll(".js-win").forEach(a => a.href = best.url);
-      document.querySelectorAll(".js-ver").forEach(s => s.textContent = best.tag + " · " + mb);
-      document.querySelectorAll(".js-ver2").forEach(s => s.textContent = best.name + " · " + mb);
+      document.querySelectorAll(".js-ver").forEach(s => fixed(s, best.tag + ", " + mb));
+      document.querySelectorAll(".js-ver2").forEach(s => fixed(s, best.name + " · " + mb));
     });
   document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -346,77 +468,597 @@
       }
       if (!best) return;
       const mb = (best.size / 1048576).toFixed(1) + " MB";
-      document.querySelectorAll(".js-mac").forEach(a => { a.href = best.url; a.hidden = false; a.removeAttribute("aria-disabled"); });
-      document.querySelectorAll(".js-mac-hero").forEach(s => s.textContent = "Beta · " + mb);
+      document.querySelectorAll(".js-mac").forEach(a => { a.href = best.url; });
+      document.querySelectorAll(".js-mac-hero").forEach(s => fixed(s, "Beta, " + mb));
       document.querySelectorAll(".js-mac-ver").forEach(s => s.textContent = best.name + " · " + mb);
       document.querySelectorAll(".js-mac-soon").forEach(s => s.hidden = true);
     });
 })();
 
-// ---------- Sections fade in as you scroll ----------
+// ---------- The headline types itself in karaoke, then turns into Lao, as in the app's opening ----------
 (function () {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  const h = document.getElementById("say"), out = document.getElementById("say-kar"), text = "phim lao hai sabai";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  h.classList.add("typing-in");
+  let i = 0;
+  const next = () => {
+    if (i < text.length) { out.textContent = text.slice(0, ++i); setTimeout(next, 60 + (i * 37) % 45); }
+    else setTimeout(() => { h.classList.remove("typing-in"); h.classList.add("turned"); }, 420);
+  };
+  setTimeout(next, 450);
 })();
 
-// ---------- The demo: real suggestions from the app's engine, typed out like you would ----------
+// ---------- The old pictures: 1873 prints, printed again in five inks from black to bone, dot by dot, at the size of the screen ----------
 (function () {
-  const scenes = [{"typed": "khob jai lai lai", "ghost": "", "items": ["ຂອບໃຈຫຼາຍໆ", "ຄົບໃຈຫຼາຍໆ", "ຫຼາຍ"]}, {"typed": "ສະບ", "ghost": "າຍ", "items": ["ສະບາຍ", "ສະບາຍດີ", "ສະບານ"], "after": {"ghost": "ດີ", "items": ["ສະບາຍດີ", "ສະບາຍໃຈ", "ສະບາຍແລະ"]}}, {"typed": "see you to", "ghost": "morrow", "items": ["tomorrow", "Tom", "too"]}];
-  const $ = id => document.getElementById(id);
-  const field = { done: $("done"), typed: $("typed"), ghost: $("ghost") }, bar = $("bar"), key = $("key"), note = $("key-note"), label = $("demo-label");
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isLao = s => /[຀-໿]/.test(s);
+  const DPR = Math.max(1, devicePixelRatio || 1), narrow = () => innerWidth <= 960, ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  const AT = [0, .27, .52, .77, 1]; // how light each ink is
+  const BROWN = [[16, 17, 15], [74, 53, 33], [138, 106, 69], [196, 172, 130], [236, 235, 228]], GOLD = [[16, 17, 15], [92, 62, 18], [160, 114, 34], [212, 164, 62], [232, 186, 79]];
+  const LOOK = { sun: { x: .54, y: 0 }, plate: { x: .5, y: .5 }, night: { x: .56, y: .6 }, street: { x: .72, y: .75 }, gift: { x: .42, y: .85 } }; // where to look in each picture, 0 to 1
+  const grain = new Float32Array(65536); for (let i = 0; i < 65536; i++) grain[i] = (Math.random() + Math.random() + Math.random()) / 1.5 - 1;
+  function draw(c, img) {
+    const kind = c.dataset.look, look = LOOK[kind], box = c.parentElement, bw = box.clientWidth, bh = box.clientHeight, phone = narrow(), key = [bw, bh, phone].join(); if (!bw || !bh || c.key === key) return;
+    let dots = Math.max(1, Math.round(.62 * DPR)); while (bw * bh * DPR * DPR / dots / dots > 3.4e6) dots++; // one dot is a whole number of the screen's own
+    const D = dots / DPR, W = Math.ceil(bw / D), H = Math.ceil(bh / D), side = kind === "sun" && !phone; // side: the words stand in the sky, left of the picture
+    const k = Math.max(W / img.width, H / img.height) * (side ? 1.12 : 1), w = img.width * k, h = img.height * k;
+    const ox = side ? 0 : Math.min(0, Math.max(W - w, W / 2 - w * look.x)), oy = (H - h) * (side ? .4 : look.y);
+    c.key = key; c.width = W; c.height = H; c.style.width = W * D + "px"; c.style.height = H * D + "px";
+    const top = box.getBoundingClientRect().top, words = side && document.querySelector(".say-it").getBoundingClientRect();
+    const free = words && { r: (words.left + 470) / D, b: (words.bottom - top) / D, soft: 150 / D };
+    const end = kind === "sun" ? (document.querySelector(".facts p").getBoundingClientRect().top - top - 64) / D : 0; // the last dots end well above the words under them
+    const g = c.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; g.drawImage(img, ox, oy, w, h);
+    const dusk = Math.max(end * .68, free ? free.b + 16 / D : 0); // where it starts to get dark: never behind the buttons
+    const low = kind === "sun" ? H - 340 / D : Infinity; // under here the page's own ground is already turning dark
+    const d = g.getImageData(0, 0, W, H), p = d.data; let now = new Float32Array(W + 2), next = new Float32Array(W + 2);
+    for (let y = 0; y < H; y++) {
+      const t = y / H; let mul = 1, lift = 0;
+      if (kind === "sun") { if (phone) lift = 1 - ease(t / .3); mul = 1 - ease((y - dusk) / (end - dusk)); }
+      if (kind === "night") mul = ease(t / .3) * (1 - ease((t - .84) / .15));
+      if (kind === "street") lift = Math.max(1 - ease(t / .22), ease((t - .86) / .13));
+      const back = y & 1, step = back ? -1 : 1;
+      for (let n = 0; n < W; n++) {
+        const x = back ? W - 1 - n : n, q = (y * W + x) * 4, r = p[q], noise = grain[(x * 263 + y * 7919 + (x * y & 1023) * 31) & 65535];
+        let v = r / 255; v += noise * .055 * (1.1 - v);
+        if (lift) v += (1.03 - v) * lift;
+        if (free) { const a = Math.max(0, x - free.r) / free.soft, b = Math.max(0, y - free.b) / free.soft; if (a < 1 && b < 1) v += (1.03 - v) * (1 - ease(Math.hypot(a, b))); }
+        v = v * mul + now[x + 1];
+        const i = v < .135 ? 0 : v < .395 ? 1 : v < .645 ? 2 : v < .885 ? 3 : 4, e = Math.max(-.3, Math.min(.3, v - AT[i]));
+        now[x + 1 + step] += e * .4375; next[x + 1 - step] += e * .1875; next[x + 1] += e * .3125; next[x + 1 + step] += e * .0625;
+        const gold = r > 20 && (r - p[q + 2]) / r / .6 > .5 + noise * .5;
+        if (kind === "night" ? i === 0 : i === 4 && !gold) { // the ground itself
+          if (y > low + noise * 40) { p[q] = 233; p[q + 1] = 232; p[q + 2] = 224; p[q + 3] = 255; } else p[q + 3] = 0;
+          continue;
+        }
+        const ink = (gold ? GOLD : BROWN)[i]; p[q] = ink[0]; p[q + 1] = ink[1]; p[q + 2] = ink[2]; p[q + 3] = 255;
+      }
+      [now, next] = [next, now]; next.fill(0);
+    }
+    g.putImageData(d, 0, 0);
+  }
+  const go = c => {
+    const img = new Image(), ready = new Promise((ok, no) => { img.onload = ok; img.onerror = no; }); img.src = c.dataset.src;
+    ready.then(() => {
+      draw(c, img); if (c.dataset.look === "sun") c.parentElement.classList.add("scan");
+      let wait; const again = () => { if (Math.abs(c.offsetWidth - c.parentElement.clientWidth) > 2) c.style.width = c.style.height = "100%"; clearTimeout(wait); wait = setTimeout(() => draw(c, img), 140); };
+      new ResizeObserver(again).observe(c.parentElement);
+      if (c.dataset.look === "sun") Lang.on(() => { c.key = ""; again(); });
+    }).catch(() => {});
+  };
+  const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); go(e.target.firstElementChild); } }), { rootMargin: "700px" });
+  document.querySelectorAll("canvas.oldprint").forEach(c => near.observe(c.parentElement));
+})();
 
-  function showBar(items, sel) {
-    bar.innerHTML = items.map((t, i) => `<span class="chip${i === sel ? " sel" : ""}${i === (sel ?? 0) ? " mark" : ""}">${t}</span>`).join("");
-    bar.classList.add("show");
+// ---------- On a Mac, the Mac button is the gold one ----------
+if (/Mac/.test(navigator.platform) && !navigator.maxTouchPoints) for (const id of ["cta-win", "cta-mac", "dl-win", "dl-mac"]) document.getElementById(id).classList.toggle("solid");
+
+// ---------- Donations: the page is linked once the QR picture or the link is there (donate.json, img/donate-qr.png). ----------
+if (false || location.hostname === "localhost") document.getElementById("give").hidden = false;
+
+// ---------- Language: ລາວ or English. Every element with data-en swaps its words; the choice is remembered. ----------
+const Lang = (function () {
+  const listeners = [];
+  let cur = "lo";
+  function set(l, save) {
+    cur = l === "en" ? "en" : "lo";
+    document.documentElement.lang = cur;
+    document.querySelectorAll("[data-en]").forEach(el => {
+      if (el.dataset.lo === undefined) el.dataset.lo = el.innerHTML;
+      el.innerHTML = cur === "en" ? el.dataset.en : el.dataset.lo;
+    });
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === cur));
+    if (save) try { localStorage.setItem("lang", cur); } catch (e) {}
+    listeners.forEach(f => f(cur));
+  }
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => set(b.dataset.lang, true)));
+  let start = new URLSearchParams(location.search).get("lang");
+  if (!start) try { start = localStorage.getItem("lang"); } catch (e) {}
+  if (start === "en") set("en", false);
+  return { get: () => cur, on: f => listeners.push(f), t: o => (typeof o === "string" ? o : o[cur]) };
+})();
+
+// ---------- The demo: what the app does, one tab each, with the app's real suggestions ----------
+// Each scene types like a person would; the line under the box says what's happening and which key does it.
+(function () {
+  const $ = id => document.getElementById(id);
+  const F = { done: $("done"), typed: $("typed"), ghost: $("ghost"), after: $("after"), caret: $("caret"), box: $("field") };
+  const bar = $("bar"), key = $("key"), cap = $("cap"), stepEl = $("step"), tabs = $("tabs"), note = $("light-note");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const STOP = {};
+  let run = 0, current = 0, auto = true;
+
+  const scenes = [
+    { tab: { lo: "ຄາລາໂອເກະເປັນລາວ", en: "Karaoke to Lao" }, art: "<i>khob jai</i> ຂອບໃຈ",
+      steps: [{ lo: "ພິມ karaoke ຕາມທີ່ເຄີຍພິມ", en: "Type karaoke the way you always have" },
+              { lo: "ແຖບແນະນຳຂຶ້ນມາ. ກົດ ↑ ເພື່ອເຂົ້າໄປ", en: "The bar shows up. Press ↑ to move into it" },
+              { lo: "ກົດ Space: ໄດ້ພາສາລາວທີ່ຖືກຕ້ອງ", en: "Press Space: correct Lao" }],
+      play: async d => {
+        const items = ["ຂອບໃຈຫຼາຍໆ", "ຄົບໃຈຫຼາຍໆ", "ຫຼາຍ"];
+        d.step(0); await d.type("khob jai lai lai"); await d.wait(250); d.bar(items); await d.wait(800);
+        d.step(1); await d.press("↑"); d.bar(items, 0); await d.wait(700);
+        d.step(2); await d.press("Space"); d.hideBar(); d.clearTyped(); d.settle(items[0]); await d.wait(2200);
+      } },
+    { tab: { lo: "ພິມຊື່ຄົນ", en: "People's names" }, art: "ທ້າວ ສົມສັກ",
+      steps: [{ lo: "ພິມຊື່ຄົນດ້ວຍ karaoke", en: "Type a person's name in karaoke" },
+              { lo: "ກົດ ↑ ແລ້ວ Space: ໄດ້ຊື່ເປັນພາສາລາວ", en: "Press ↑, then Space: the name in Lao" }],
+      play: async d => {
+        const items = ["ທ້າວ ສົມສັກ", "ເທົາສົມສັກ"];
+        d.step(0); await d.type("thao somsack"); await d.wait(250); d.bar(items); await d.wait(1100);
+        d.step(1); await d.press("↑"); d.bar(items, 0); await d.wait(500); await d.press("Space");
+        d.hideBar(); d.clearTyped(); d.settle(items[0]); await d.wait(2200);
+      } },
+    { tab: { lo: "ແກ້ກາງປະໂຫຍກ", en: "Fix mid-sentence" }, art: 'ມັນ<span class="cur"></span>ແຊບ',
+      steps: [{ lo: "ຢາກເພີ່ມ ຫຼື ແກ້ຄຳ? ຄລິກກາງປະໂຫຍກ", en: "Want to add or fix a word? Click inside the sentence" },
+              { lo: "ພິມ karaoke ຢູ່ບ່ອນນັ້ນເລີຍ", en: "Type karaoke right there" },
+              { lo: "ກົດ ↑ ແລ້ວ Space: ຄຳອື່ນບໍ່ປ່ຽນ", en: "Press ↑, then Space: the rest stays as it was" }],
+      play: async d => {
+        const items = ["ໂຄດ", "ຄິດ", "ຂອດ"];
+        F.done.textContent = "ຂ້ອຍວ່າມັນແຊບ"; await d.wait(900);
+        d.step(0); await d.wait(500);
+        F.done.textContent = "ຂ້ອຍວ່າມັນ"; F.after.textContent = "ແຊບ"; d.jump(); await d.wait(900);
+        d.step(1); await d.type("khod"); await d.wait(250); d.bar(items); await d.wait(900);
+        d.step(2); await d.press("↑"); d.bar(items, 0); await d.wait(500); await d.press("Space");
+        d.hideBar(); d.clearTyped(); d.settle(items[0]); await d.wait(2400);
+      } },
+    { tab: { lo: "ແນະນຳຄຳ", en: "Suggests words" }, art: 'ສະບ<i style="margin-left:-8px;font-size:1em">າຍດີ</i>',
+      steps: [{ lo: "ພິມລາວ: ໂປຣແກຣມເດົາຄຳໃຫ້ ເປັນສີເທົາ", en: "Type Lao: it guesses the word, in grey" },
+              { lo: "ກົດ → ເພື່ອເອົາຄຳນັ້ນ", en: "Press → to take it" },
+              { lo: "ກົດ → ອີກ: ຄຳຕໍ່ໄປ", en: "→ again: the next word" }],
+      play: async d => {
+        d.step(0); await d.type("ສະບ"); await d.wait(200); F.ghost.textContent = "າຍ"; d.bar(["ສະບາຍ", "ສະບາຍດີ", "ສະບານ"]); await d.wait(1100);
+        d.step(1); await d.press("→"); d.clearTyped(); d.settle("ສະບາຍ"); await d.wait(450);
+        F.ghost.textContent = "ດີ"; d.bar(["ສະບາຍດີ", "ສະບາຍໃຈ", "ສະບາຍແລະ"]); await d.wait(1000);
+        d.step(2); await d.press("→"); F.ghost.textContent = ""; d.settle("ດີ"); d.hideBar(); await d.wait(2000);
+      } },
+    { tab: { lo: "ແກ້ ໄ / ໃ ໃຫ້ທັນທີ", en: "Fixes ໄ and ໃ" }, art: "<i>ໄຈ</i><i>→</i>ໃຈ",
+      steps: [{ lo: "ພິມ ໄ ແທນ ໃ ບໍ?", en: "Typed ໄ where it should be ໃ?" },
+              { lo: "ໂປຣແກຣມແກ້ເປັນ ໃ ໃຫ້ທັນທີ", en: "It becomes ໃ right away" }],
+      play: async d => {
+        d.step(0); await d.type("ຂອບໄຈ"); await d.wait(350);
+        d.step(1); d.clearTyped(); d.settle("ຂອບໃຈ"); await d.wait(2400);
+      } },
+    { tab: { lo: "ປ່ຽນຕົວໜັງສືໄທເປັນລາວ", en: "Thai letters to Lao" }, art: "<i>อะไร</i><i>→</i>ຫຍັງ",
+      steps: [{ lo: "ພິມດ້ວຍແປ້ນພິມໄທ", en: "Type with a Thai keyboard" },
+              { lo: "ກົດ ↑ ແລ້ວ Space: ກາຍເປັນພາສາລາວ", en: "Press ↑, then Space: it becomes Lao" }],
+      play: async d => {
+        const items = ["ສະບາຍດີເຈົ້າ", "ສະບາຍດີຄັບ"];
+        d.step(0); await d.type("สวัสดีครับ"); await d.wait(250); d.bar(items); await d.wait(1000);
+        d.step(1); await d.press("↑"); d.bar(items, 0); await d.wait(500); await d.press("Space");
+        d.hideBar(); d.clearTyped(); d.settle(items[0]); await d.wait(2200);
+      } },
+    { tab: { lo: "ພາສາອັງກິດ", en: "English too" }, art: 'to<i style="margin-left:-8px;font-size:1em">morrow</i>',
+      steps: [{ lo: "ພິມອັງກິດກໍໄດ້: ໂປຣແກຣມເດົາຄຳໃຫ້", en: "English works too: it guesses the word" },
+              { lo: "ກົດ → ເພື່ອເອົາຄຳນັ້ນ", en: "Press → to take it" }],
+      play: async d => {
+        d.step(0); await d.type("see you to"); await d.wait(200); F.ghost.textContent = "morrow"; d.bar(["tomorrow", "tom", "too"]); await d.wait(1100);
+        d.step(1); await d.press("→"); d.clearTyped(); F.ghost.textContent = ""; d.settle("see you tomorrow"); d.hideBar(); await d.wait(2200);
+      } },
+  ];
+  const TRY = scenes.length;
+  const TRY_TAB = { lo: "ລອງພິມເອງ", en: "Try it yourself" };
+
+  // ----- the tabs: the features play in turn; "Try it" sits apart, on the right -----
+  const tryTab = document.createElement("button");
+  tryTab.type = "button"; tryTab.className = "try-tab";
+  tryTab.addEventListener("click", () => { startTry(); show(); });
+  // On a small screen the box may be above the cards that play in it.
+  const show = () => { const r = $("demo").getBoundingClientRect(); if (r.top < 0) scrollTo({ top: scrollY + r.top - 16, behavior: reduce ? "auto" : "smooth" }); };
+  const PEN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5l3 3L5 14H2v-3z"/><path d="M9 4l3 3"/></svg>';
+  function drawTabs() {
+    tabs.innerHTML = "";
+    scenes.forEach((s, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "tab";
+      b.setAttribute("aria-pressed", i === current); b.innerHTML = '<span class="art">' + s.art + '</span><span class="name">' + Lang.t(s.tab) + '</span><span class="track"><span class="fill"></span></span>';
+      b.addEventListener("click", () => { auto = false; play(i); show(); });
+      tabs.appendChild(b);
+    });
+    tryTab.innerHTML = "<span>" + Lang.t(TRY_TAB) + "</span>" + PEN;
+    tabs.appendChild(tryTab);
+  }
+  function select(i) {
+    current = i;
+    tabs.querySelectorAll(".tab").forEach((b, j) => { b.setAttribute("aria-pressed", j === i); b.querySelector(".fill").style.width = "0"; });
+  }
+
+  // ----- the box -----
+  function showBar(items, sel, live) {
+    bar.innerHTML = "";
+    items.forEach((t, i) => {
+      const c = document.createElement(live ? "button" : "span");
+      c.className = "chip" + (i === sel ? " sel" : "") + (i === (sel ?? 0) ? " mark" : "");
+      c.textContent = t;
+      if (live) { c.type = "button"; c.tabIndex = -1; c.setAttribute("role", "option"); c.addEventListener("mousedown", e => e.preventDefault()); }
+      bar.appendChild(c);
+    });
+    bar.classList.toggle("live", !!live);
+    bar.classList.toggle("show", items.length > 0);
   }
   const hideBar = () => bar.classList.remove("show");
-  async function press(k, text) {
-    key.textContent = k; note.textContent = text || ""; key.classList.add("on");
-    await sleep(380); key.classList.add("press"); await sleep(170); key.classList.remove("press");
-  }
   function settle(text) {
-    field.done.textContent += text;
-    field.done.classList.remove("flash"); void field.done.offsetWidth; field.done.classList.add("flash");
+    F.done.textContent += text;
+    F.done.classList.remove("flash"); void F.done.offsetWidth; F.done.classList.add("flash");
   }
-  async function type(s) {
-    for (const ch of Array.from(s)) { field.typed.textContent += ch; await sleep(isLao(ch) ? 150 : 85); }
-  }
-  function reset() { field.done.textContent = ""; field.typed.textContent = ""; field.ghost.textContent = ""; hideBar(); key.classList.remove("on"); note.textContent = ""; }
-
-  async function karaoke(s) {
-    label.textContent = "Karaoke → ລາວ";
-    await type(s.typed); await sleep(250); showBar(s.items); await sleep(900);
-    await press("↑", "into the bar"); showBar(s.items, 0); await sleep(650);
-    await press("Space", ""); hideBar();
-    field.typed.textContent = ""; settle(s.items[0]); await sleep(2200);
-  }
-  async function grey(s) {
-    label.textContent = "ລາວ · grey text";
-    await type(s.typed); await sleep(200); field.ghost.textContent = s.ghost; showBar(s.items); await sleep(1100);
-    await press("→", "finish the word");
-    field.typed.textContent = ""; field.ghost.textContent = ""; settle(s.typed + s.ghost);
-    if (s.after) { await sleep(450); field.ghost.textContent = s.after.ghost; showBar(s.after.items); await sleep(1000);
-      await press("→", ""); field.ghost.textContent = ""; settle(s.after.ghost); }
-    hideBar(); await sleep(2000);
-  }
-  async function english(s) {
-    label.textContent = "English";
-    await type(s.typed); await sleep(200); field.ghost.textContent = s.ghost; showBar(s.items); await sleep(1100);
-    await press("→", "finish the word");
-    field.typed.textContent = ""; field.ghost.textContent = ""; settle(s.typed + s.ghost); hideBar(); await sleep(2200);
+  function reset() {
+    F.done.textContent = F.typed.textContent = F.ghost.textContent = F.after.textContent = "";
+    hideBar(); key.textContent = ""; cap.textContent = ""; stepEl.textContent = ""; F.box.classList.remove("typing");
   }
 
-  if (reduce) { field.typed.textContent = scenes[1].typed; field.ghost.textContent = scenes[1].ghost; showBar(scenes[1].items); return; }
-  (async function loop() {
-    for (;;) {
-      reset(); await sleep(500); await karaoke(scenes[0]);
-      reset(); await sleep(500); await grey(scenes[1]);
-      reset(); await sleep(500); await english(scenes[2]);
+  // ----- one scene; a click on another tab stops it at its next pause -----
+  async function play(i) {
+    const me = ++run;
+    leaveTry(); select(i); reset();
+    const s = scenes[i];
+    const wait = ms => new Promise((ok, no) => setTimeout(() => (me === run ? ok() : no(STOP)), reduce ? 0 : ms));
+    let stepNo = 0;
+    const d = {
+      wait,
+      step(n) {
+        stepNo = n;
+        stepEl.textContent = (n + 1) + " / " + s.steps.length;
+        cap.textContent = Lang.t(s.steps[n]);
+        tabs.children[i].querySelector(".fill").style.width = ((n + 1) / s.steps.length * 100) + "%";
+      },
+      async type(text) {
+        F.box.classList.add("typing");
+        for (const ch of Array.from(text)) { F.typed.textContent += ch; await wait(/[a-z ]/i.test(ch) ? 85 : 150); }
+      },
+      async press(k) { key.textContent = k; await wait(380); key.classList.add("press"); await wait(170); key.classList.remove("press"); },
+      bar: (items, sel) => showBar(items, sel, false),
+      hideBar,
+      clearTyped() { F.typed.textContent = ""; F.box.classList.remove("typing"); },
+      settle,
+      jump() { F.caret.classList.remove("jump"); void F.caret.offsetWidth; F.caret.classList.add("jump"); },
+    };
+    redraw = () => { if (stepNo >= 0 && stepEl.textContent) cap.textContent = Lang.t(s.steps[stepNo]); };
+    try {
+      await s.play(d);
+      if (auto) play((i + 1) % scenes.length);
+    } catch (e) { if (e !== STOP) throw e; }
+  }
+  let redraw = () => {};
+
+  // ----- try it yourself: a small working copy of the app, in the page -----
+  // Type karaoke anywhere (also in the middle of a sentence), Lao (grey text finishes the word, then offers the next
+  // one) or English; ໄ becomes ໃ in the everyday ໃ words, as in the app. What you write stays in this browser only.
+  const T = { area: $("tryarea"), ta: $("try"), mText: $("m-text"), mGhost: $("m-ghost"), tools: $("try-tools"), copy: $("try-copy"), clear: $("try-clear") };
+  let engine = null, words = null, loading = null, picked = -1, trying = false, items = [], ghost = "", cr = null, nextOf = null, keptMai = new Set();
+  const TRY_BTN = { copy: { lo: "ກັອບປີ້", en: "Copy" }, clear: { lo: "ລຶບທັງໝົດ", en: "Clear" } };
+  const TRY_TEXT = {
+    placeholder: { lo: "ພິມ karaoke, ລາວ ຫຼື ໄທ, ເຊັ່ນ khob jai lai lai", en: "Type karaoke, Lao or Thai, e.g. khob jai lai lai" },
+    cap: { lo: "↑ ເຂົ້າແຖບ, ← → ເລືອກ, Space ເອົາ, ຫຼື ແຕະຄຳ", en: "↑ into the bar, ← → to choose, Space to take it, or tap a word" },
+    note: { lo: "ເວີຊັນເບົາສຳລັບເວັບ. ແອັບແທ້ອ່ານທັງປະໂຫຍກ ແລະ ຮຽນຮູ້ຄຳຂອງທ່ານ ຈຶ່ງຖືກຕ້ອງກວ່ານີ້. ສິ່ງທີ່ທ່ານພິມໃນນີ້ ຢູ່ໃນ browser ນີ້ເທົ່ານັ້ນ.",
+            en: "The web's light version. The app reads the whole sentence and learns your words, so it's more accurate. What you type here stays in this browser." },
+    loading: { lo: "ກຳລັງໂຫຼດຄຳສັບ…", en: "Loading the words…" },
+    failed: { lo: "ໂຫຼດບໍ່ສຳເລັດ. ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່.", en: "Couldn't load. Check your internet and try again." },
+    copied: { lo: "ກັອບປີ້ແລ້ວ ✓ ວາງໃສ່ໃສກໍໄດ້", en: "Copied ✓ Paste it anywhere" },
+  };
+  const LAO = /[\u0E80-\u0EFF]/;
+  // A few everyday names, as the app writes them (it knows many more).
+  const NAMES = {"somsack": "ສົມສັກ", "khamla": "ຄຳຫຼ້າ", "anousone": "ອານຸສອນ", "bounmy": "ບຸນມີ", "somchai": "ສົມໃຈ", "phonesavanh": "ພອນສະຫວັນ", "souksavanh": "ສຸກສະຫວັນ", "khamphone": "ຄຳພອນ", "bounthavy": "ບຸນທະວີ", "sengdao": "ແສງດາວ", "phetsamone": "ເພັດສະໝອນ", "viengkham": "ວຽງຄຳ", "somphone": "ສົມພອນ", "latdavanh": "ລັດດາວັນ", "thongchanh": "ທອງຈັນ", "khampheng": "ຄຳແພງ", "soulivanh": "ສຸລິວັນ", "souphaphone": "ສຸພາພອນ", "khamsone": "ຄຳສອນ", "vanida": "ວະນິດາ", "malivanh": "ມາລີວັນ", "santisouk": "ສັນຕິສຸກ", "alounny": "ອາລູນີ", "noy": "ນ້ອຍ", "keo": "ແກ້ວ"};
+  function load() {
+    if (!loading) {
+      note.textContent = Lang.t(TRY_TEXT.loading);
+      const script = new Promise((ok, fail) => { const s = document.createElement("script"); s.src = "lao-light.js"; s.onload = ok; s.onerror = fail; document.head.appendChild(s); });
+      loading = Promise.all([script, fetch("lao-words.json").then(r => r.json()), fetch("web-words.json").then(r => r.json())])
+        .then(([, d, w]) => {
+          d.s.seu = ["ຊື່", "ຊື້"]; d.kn.seu = 1;
+          for (const x of ["tomorrow", "tonight", "morning"]) if (!w.en.includes(x)) w.en.push(x);
+          engine = new LaoLight(d); words = w;
+          words.rank = new Map(w.lo.map((x, i) => [x, i]));
+          words.en1 = new Set(w.en);
+          note.textContent = Lang.t(TRY_TEXT.note);
+        }, () => { loading = null; note.textContent = Lang.t(TRY_TEXT.failed); });
     }
-  })();
+    return loading;
+  }
+
+  // ໄ typed in an everyday ໃ word (ໄຈ → ໃຈ): the app's rule (LaoSuggest.MaiMuan). It waits while the letters could
+  // still become a real ໄ word (ໄດ → ໄດ້), and leaves ຮ້ອງໄຫ້ (to cry) alone.
+  const MAI = ["ໃຈ", "ໃນ", "ໃຊ້", "ໃສ່", "ໃສ", "ໃດ", "ໃຜ", "ໃກ້", "ໃຫ້", "ໃຫຍ່", "ໃໝ່", "ໃບ"];
+  const sylStart = c => !((c >= "\u0EB0" && c <= "\u0EBD") || (c >= "\u0EC8" && c <= "\u0ECD"));
+  function couldBeMai(s, found) {
+    const typo = "ໄ" + found.slice(1);
+    for (const w of words.lo) {
+      if (w === typo || !w.startsWith(s)) continue;
+      if (words.rank.get(w) > 3000) break; // rare words (ໄຈ້) don't count, as in the app; the list is most common first
+      const u = words.rank.get("ໃ" + w.slice(1));
+      if (u !== undefined && u < words.rank.get(w)) continue; // a misspelling of a ໃ word (ໄຈດີ)
+      return true;
+    }
+    return false;
+  }
+  function maiMuan(laoRun, before) {
+    for (let i = laoRun.lastIndexOf("ໄ"); i >= 0 && laoRun.length - i <= 8; i = i > 0 ? laoRun.lastIndexOf("ໄ", i - 1) : -1) {
+      const s = laoRun.slice(i);
+      let found = null;
+      for (const w of MAI) {
+        const typo = "ໄ" + w.slice(1);
+        if (s.startsWith(typo) && (s.length === typo.length || sylStart(s[typo.length])) && (!found || w.length > found.length)) found = w;
+      }
+      if (!found || couldBeMai(s, found)) continue;
+      if (found === "ໃຫ້" && (before + laoRun.slice(0, i)).endsWith("ຮ້ອງ")) continue;
+      return { start: i, text: "ໃ" + s.slice(1) };
+    }
+    return null;
+  }
+
+  // Thai letters → Lao, as the app does: whole words from a table the app itself made (อะไร → ຫຍັງ, สวัสดี → ສະບາຍດີ),
+  // letter by letter otherwise. Loaded the first time Thai is typed.
+  let thai = null, thaiLoading = null;
+  function loadThai() {
+    if (!thaiLoading) thaiLoading = fetch("thai-lao.json").then(r => r.json()).then(d => { thai = d; }, () => { thaiLoading = null; });
+    return thaiLoading;
+  }
+  const thaiLetters = s => Array.from(s).map(c => thai.first[c] || thai.marks[c] || c).join("");
+  // An unbroken stretch of Thai: the split into known words that covers the most letters, then has the fewest words.
+  function thaiParts(run) {
+    const n = run.length, best = [{ cover: 0, count: 0 }];
+    for (let j = 1; j <= n; j++) {
+      best[j] = { cover: best[j - 1].cover, count: best[j - 1].count + 1, from: j - 1, known: false };
+      for (let i = Math.max(0, j - 24); i < j; i++) {
+        if (!thai.w[run.slice(i, j)]) continue;
+        const cover = best[i].cover + j - i, count = best[i].count + 1;
+        if (cover > best[j].cover || (cover === best[j].cover && count < best[j].count)) best[j] = { cover, count, from: i, known: true };
+      }
+    }
+    const parts = [];
+    for (let j = n; j > 0; j = best[j].from) {
+      const p = { text: run.slice(best[j].from, j), known: best[j].known };
+      if (!p.known && parts[0] && !parts[0].known) parts[0].text = p.text + parts[0].text; else parts.unshift(p);
+    }
+    return parts;
+  }
+  const thaiBest = run => thaiParts(run).map(p => p.known ? thai.w[p.text][0] : thaiLetters(p.text)).join("");
+  // What the bar offers: the text in Lao (and the last word's other Lao), and the Thai words it may be becoming (สวัส → ສະບາຍດີ).
+  function thaiOptions(text) {
+    text = text.replace(/เเ/g, "แ").replace(/ํา/g, "ำ");
+    const groups = text.split(" "), last = groups.pop(), head = groups.map(thaiBest).join(" ") + (groups.length ? " " : "");
+    const parts = thaiParts(last), end = parts.pop(), mid = head + parts.map(p => p.known ? thai.w[p.text][0] : thaiLetters(p.text)).join("");
+    const now = end.known ? thai.w[end.text].map(w => mid + w) : [mid + thaiLetters(end.text)];
+    // Half a word: the longest ending of what's typed (from a syllable's start) that starts a longer Thai word. After a
+    // whole word, only an ending that reaches back past it (สวัส: สวัสดี) or a short one (ไห: ไหน) counts.
+    const sure = end.known && end.text.length >= 2, minK = sure && end.text.length >= 3 ? end.text.length + 1 : 2;
+    const later = [];
+    let spans = false;
+    for (let k = last.length; k >= minK && !later.length; k--) {
+      const tail = last.slice(-k);
+      if (!/^[ก-ฮเ-ไ]/.test(tail)) continue;
+      const pre = head + (k < last.length ? thaiBest(last.slice(0, -k)) : "");
+      for (const w of thai.order) if (w.length > k && w.startsWith(tail)) { later.push(pre + thai.w[w][0]); if (later.length === 3) break; }
+      spans = later.length > 0 && k > end.text.length;
+    }
+    return [...new Set(sure && !spans ? now.concat(later) : later.slice(0, 2).concat(now, later.slice(2)))].slice(0, 4);
+  }
+
+  // What's being typed just before the cursor: karaoke words, a Lao word, Thai, or English.
+  function currentRun(before) {
+    let m = /[A-Za-z]+(?: [A-Za-z]+){0,5}$/.exec(before);
+    if (m) return { kind: "latin", text: m[0], at: m.index };
+    m = /[\u0E80-\u0EFF]+$/.exec(before);
+    if (m) return { kind: "lao", text: m[0], at: m.index };
+    m = /[\u0E01-\u0E5B]+(?: [\u0E01-\u0E5B]+){0,3}$/.exec(before);
+    if (m) return { kind: "thai", text: m[0], at: m.index };
+    return null;
+  }
+  function looksEnglish(text) {
+    const ws = text.toLowerCase().split(" "), last = ws[ws.length - 1];
+    if (ws.length > 1) return ws.slice(0, -1).every(w => words.en1.has(w) || engine.e.has(w));
+    return !engine.s[last] && words.en.some(w => w.startsWith(last) && w !== last);
+  }
+  // Lao word being typed: the longest ending of the Lao text that starts a common word (Lao has no spaces).
+  function laoCompletions(text) {
+    for (let k = Math.min(text.length, 12); k >= 2; k--) {
+      const tail = text.slice(-k);
+      if (!sylStart(tail[0])) continue;
+      const found = [];
+      for (const w of words.lo) { if (w.length > tail.length && w.startsWith(tail)) { found.push(w); if (found.length === 3) break; } }
+      if (found.length) return { tail, found };
+    }
+    return null;
+  }
+  // Lao spell check: the sure rules and the misspellings list of the app's checker (LaoChecker.cs, from the grammar book).
+  const MISSPELT = {"ກາທິ":"ກະທິ","ກາຖິນ":"ກະຖິນ","ຂື້ນ":"ຂຶ້ນ","ຈາລະຈອນ":"ຈະລາຈອນ","ເງີນ":"ເງິນ","ສີລະປະ":"ສິລະປະ","ສິນລະປະ":"ສິລະປະ","ສີນທຳ":"ສິນທຳ","ຊາລາ":"ຊະລາ","ເຊ່ນ":"ເຊັ່ນ","ເຊີ່ງ":"ເຊິ່ງ","ຊື່ງ":"ຊຶ່ງ","ທະນາບັດ":"ທະນະບັດ","ທະນະຄານ":"ທະນາຄານ","ນາວະນິຍາຍ":"ນະວະນິຍາຍ","ປາລະໄນ":"ປະລະໄນ","ປື້ມ":"ປຶ້ມ","ພາລະສຶກສາ":"ພະລະສຶກສາ","ພາລະກອນ":"ພະລາກອນ","ພັດຕະຄານ":"ພັດຕາຄານ","ພຶ້ນຖານ":"ພື້ນຖານ","ມະຫາກຳ":"ມະຫະກຳ","ວັດທະນາທຳ":"ວັດທະນະທຳ","ໄວຍະກອນ":"ໄວຍາກອນ","ອານາໄມ":"ອະນາໄມ","ອານຸລັກ":"ອະນຸລັກ","ອາດີດ":"ອະດີດ","ອານາຄົດ":"ອະນາຄົດ","ອາວະສານ":"ອະວະສານ","ອານຸສາວະລີ":"ອະນຸສາວະລີ","ອານຸວົງ":"ອະນຸວົງ","ອະວຸໂສ":"ອາວຸໂສ","ອິງຕາມ":"ອີງຕາມ","ອຸດສະຫະກຳ":"ອຸດສາຫະກຳ","ຫຼີ້ນ":"ຫຼິ້ນ","ນ່າຮັກ":"ໜ້າຮັກ","ນ່າຈະ":"ໜ້າຈະ","ເກ່ງ":"ເກັ່ງ","ໃຊ້ໜີ້":"ໄຊ້ໜີ້","ຊົດໃຊ້":"ຊົດໄຊ້","ລ່າສຸດ":"ຫຼ້າສຸດ","ລ່ຳລວຍ":"ລ້ຳລວຍ","ເລກທີ່":"ເລກທີ","ຜ້າຮົ່ມ":"ຜ້າຫົ່ມ","ຄັນຫົ່ມ":"ຄັນຮົ່ມ","ຊົ້ນຫົ່ມ":"ຊົ້ນຮົ່ມ","ເຄື່ອນໄຟຟ້າ":"ເຂື່ອນໄຟຟ້າ","ເຂື່ອນໄຫວ":"ເຄື່ອນໄຫວ","ຂີ້ເຫຍື່ອ":"ຂີ້ເຫຍື້ອ","ສວດມົນ":"ສູດມົນ","ຜັກດັນ":"ຊຸກຍູ້","ພັກດັນ":"ຊຸກຍູ້","ໃຕ້ໄຟ":"ໄຕ້ໄຟ","ໃຕ້ທຽນ":"ໄຕ້ທຽນ","ຮ້ອງໃຫ້":"ຮ້ອງໄຫ້","ກໍ່ໄດ້":"ກໍໄດ້","ກໍ່ຄື":"ກໍຄື","ກໍ່ຕາມ":"ກໍຕາມ","ສະໄພ້":"ສະໃພ້","ລູກໄພ້":"ລູກໃພ້","ພຸດທະສີມາ":"ພັດທະສີມາ","ຂີ້ຕົ້ວ":"ຂີ້ຕົວະ","ເຈິະ":"ເຈິ","ກາລຸນາ":"ກະລຸນາ","ຕາຫຼາດ":"ຕະຫຼາດ","ປາເທດ":"ປະເທດ","ສາບາຍ":"ສະບາຍ","ທານາຄານ":"ທະນາຄານ","ສາຖານທີ່":"ສະຖານທີ່","ມຶ້":"ມື້","ຊຶ້":"ຊື້","ລຶມ":"ລືມ","ໜື່ງ":"ໜຶ່ງ","ຈໍລະຈອນ":"ຈະລາຈອນ","ເຄືອຄ່າຍ":"ເຄືອຂ່າຍ","ວິໃຈ":"ວິໄຈ","ເທດສະບານ":"ເທສະບານ","ເທດສະການ":"ເທສະການ","ສຳຫຼັບ":"ສຳລັບ","ໄຝ່ຝັນ":"ໃຝ່ຝັນ","ປັດໃຈ":"ປັດໄຈ","ປັບໄໝ":"ປັບໃໝ","ໄຮ່ນາ":"ໃຮ່ນາ","ມົງກຸດ":"ມຸງກຸດ","ໄຫວ້ອາໄລ":"ໄວ້ອາໄລ","ເພັງ":"ເພງ","ຜູ່":"ຜູ້"};
+  const MISSPELT_KEYS = Object.keys(MISSPELT).sort((a, b) => b.length - a.length);
+  const SPELL_RULES = [
+    [/ເເ/g, "ແ"], [/ໍ([່້]?)າ/g, "$1ຳ"], [/ຫນ/g, "ໜ"], [/ຫມ/g, "ໝ"], [/ຫລ/g, "ຫຼ"],
+    [/([່້໊໋])([ິີຶືຸູັົ])/g, "$2$1"], [/ຳ([່້໊໋])/g, "$1ຳ"], [/([່້໊໋])\1+/g, "$1"], [/([ະາິີຶືຸູັົໍ])\1+/g, "$1"],
+  ];
+  function laoFix(run) {
+    let out = run;
+    for (const [re, to] of SPELL_RULES) out = out.replace(re, to);
+    for (const k of MISSPELT_KEYS) {
+      let i = 0;
+      while ((i = out.indexOf(k, i)) >= 0) {
+        const next = out[i + k.length] || "";
+        if ("ິີຶືຸູັົໍ່້໊໋".includes(next) && next !== "") { i += k.length; continue; } // cut in the middle of a syllable
+        out = out.slice(0, i) + MISSPELT[k] + out.slice(i + k.length);
+        i += MISSPELT[k].length;
+      }
+    }
+    return out === run ? null : out;
+  }
+
+  // The usual next words (ones that make a longer word first: ສະບາຍ + ດີ), as the word list gives them.
+  const nextWords = w => words.next[w] || [];
+
+  function suggest() {
+    picked = -1; items = []; ghost = ""; cr = null;
+    const v = T.ta.value, caret = T.ta.selectionStart, before = v.slice(0, caret), atEnd = caret === v.length && T.ta.selectionEnd === caret;
+    if (engine && T.ta.selectionEnd === caret) {
+      if (nextOf) {
+        // just took a word: offer the next one
+        const n = nextWords(nextOf);
+        items = n.map(x => ({ text: x, replace: 0 }));
+        if (atEnd && n.length) ghost = n[0];
+      } else if ((cr = currentRun(before))) {
+        if (cr.kind === "latin" && looksEnglish(cr.text)) {
+          const last = /[A-Za-z]+$/.exec(cr.text)[0], low = last.toLowerCase();
+          const found = words.en.filter(w => w.startsWith(low) && w !== low).slice(0, 3);
+          items = found.map(w => ({ text: last[0] === last[0].toUpperCase() ? w[0].toUpperCase() + w.slice(1) : w, replace: last.length, space: true }));
+          if (atEnd && found.length) ghost = items[0].text.slice(last.length);
+        } else if (cr.kind === "thai") {
+          if (thai) items = thaiOptions(cr.text).map(x => ({ text: x, replace: cr.text.length }));
+          else loadThai().then(() => { if (trying) suggest(); });
+        } else if (cr.kind === "latin") {
+          const ws = cr.text.trim().split(/\s+/), head = ws.length > 1 ? engine.convert(ws.slice(0, -1).join(" ")) : "";
+          const nm = /(?:^| )(thao|nang|seu) ([a-z]+)$/i.exec(cr.text), name = nm && NAMES[nm[2].toLowerCase()];
+          const pre = name ? cr.text.slice(0, nm.index) : "";
+          const out = name ? [(pre ? engine.convert(pre) + (nm[1].toLowerCase() === "seu" ? "" : " ") : "") + ({ thao: "ທ້າວ ", nang: "ນາງ ", seu: "ຊື່ " })[nm[1].toLowerCase()] + name, engine.convert(cr.text)] : [engine.convert(cr.text)];
+          engine.bar(cr.text).forEach(o => { const w = head + (/[a-z]$/i.test(head) ? " " : "") + o; if (!out.includes(w)) out.push(w); });
+          items = out.slice(0, 4).map((t, i) => ({ text: t, replace: cr.text.length, name: !!name && i === 0 }));
+        } else {
+          const c = laoCompletions(cr.text), fix = laoFix(cr.text);
+          if (c) {
+            items = c.found.map(w => ({ text: w, replace: c.tail.length }));
+            if (atEnd && !fix) ghost = c.found[0].slice(c.tail.length);
+          }
+          if (fix) items = [{ text: fix, replace: cr.text.length, label: fixLabel(cr.text, fix) }].concat(items).slice(0, 4);
+        }
+      } else {
+        // just finished a Lao word with a space: still offer its spelling fix
+        const m = /([\u0E80-\u0EFF]+)( +)$/.exec(before), fix = m && laoFix(m[1]);
+        if (fix) items = [{ text: fix + m[2], replace: m[0].length, label: fixLabel(m[1], fix) }];
+      }
+    }
+    T.mText.textContent = before; T.mGhost.textContent = ghost;
+    showBar(items.map(i => i.label || i.text), null, true);
+    if (items[0] && items[0].label) bar.firstChild.classList.add("fix");
+  }
+  // Show only the changed part of a long run: ສະບາຍດີຜູ່ໃຫຍ່ → "ຜູ່ໃຫຍ່ → ຜູ້ໃຫຍ່".
+  function fixLabel(from, to) {
+    let a = 0;
+    while (a < from.length && from[a] === to[a]) a++;
+    while (a > 0 && !sylStart(from[a])) a--;
+    let b = 0;
+    while (b < from.length - a && from[from.length - 1 - b] === to[to.length - 1 - b]) b++;
+    // keep a little of what follows, up to the end of a syllable (so no tone mark is cut off)
+    let e = from.length - b + Math.min(b, 3);
+    while (e < from.length && !sylStart(from[e])) e++;
+    return from.slice(a, e) + " → " + to.slice(a, e + to.length - from.length);
+  }
+
+  function put(text, replace, space) {
+    const v = T.ta.value, caret = T.ta.selectionStart;
+    const out = v.slice(0, caret - replace) + text + (space ? " " : "");
+    T.ta.value = out + v.slice(caret);
+    T.ta.setSelectionRange(out.length, out.length);
+    nextOf = LAO.test(text) ? (/[\u0E80-\u0EFF]+$/.exec(text) || [""])[0] : null;
+    if (nextOf && !words.next[nextOf]) {
+      // the last word of a converted phrase
+      const ws = Object.keys(words.next).filter(w => nextOf.endsWith(w)).sort((a, b) => b.length - a.length);
+      nextOf = ws[0] || null;
+    }
+    changed();
+  }
+  function take(i) {
+    const it = items[i];
+    if (!it) return;
+    put(it.text, it.replace, it.space);
+    if (it.name) { nextOf = null; items = []; ghost = ""; T.mGhost.textContent = ""; showBar([], null, true); } // no "next word" after a name
+    T.ta.focus({ preventScroll: true });
+  }
+  function changed() {
+    grow(); suggest();
+    try { localStorage.setItem("try-text", T.ta.value); } catch (e) {}
+  }
+  function grow() { T.ta.style.height = "auto"; T.ta.style.height = T.ta.scrollHeight + "px"; }
+  function mark(i) {
+    const all = bar.children;
+    picked = Math.max(0, Math.min(all.length - 1, i));
+    Array.from(all).forEach((c, j) => { c.classList.toggle("sel", j === picked); c.classList.toggle("mark", j === picked); });
+  }
+
+  T.ta.addEventListener("input", e => {
+    nextOf = null;
+    if (engine && e.inputType && e.inputType.startsWith("insert")) {
+      // The Lao word at the caret, or the one just before a space or full stop (a word and space can arrive together).
+      const caret = T.ta.selectionStart, before = T.ta.value.slice(0, caret), lr = /[\u0E80-\u0EFF]+(?=[ .,!?]*$)/.exec(before);
+      if (lr) {
+        const fix = maiMuan(lr[0], before.slice(0, lr.index));
+        const key = (lr.index + (fix ? fix.start : 0)) + (fix ? fix.text.slice(0, 3) : "");
+        if (fix && !keptMai.has(key)) {
+          const at = lr.index + fix.start;
+          T.ta.value = T.ta.value.slice(0, at) + fix.text + T.ta.value.slice(lr.index + lr[0].length);
+          T.ta.setSelectionRange(caret, caret);
+          keptMai.add(key); // changed back by hand: it stays as you typed it
+        }
+      }
+    }
+    if (!engine) { load().then(() => { if (trying) suggest(); }); }
+    changed();
+  });
+  T.ta.addEventListener("keyup", e => { if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key) && picked < 0) { nextOf = null; suggest(); } });
+  T.ta.addEventListener("click", () => { nextOf = null; suggest(); });
+  T.ta.addEventListener("keydown", e => {
+    const n = bar.classList.contains("show") ? bar.children.length : 0;
+    if (picked >= 0) {
+      if (e.key === "ArrowRight") mark(picked + 1);
+      else if (e.key === "ArrowLeft") mark(picked - 1);
+      else if (e.key === " " || e.key === "Enter") take(picked);
+      else if (e.key === "Escape" || e.key === "ArrowDown" || e.key === "ArrowUp") { picked = -1; showBar(items.map(i => i.text), null, true); }
+      else return;
+      e.preventDefault(); return;
+    }
+    if (n && e.key === "ArrowUp") { mark(0); e.preventDefault(); return; }
+    if (ghost && (e.key === "ArrowRight" || e.key === "Tab")) { take(0); e.preventDefault(); return; }
+    if (e.key === "Escape" && n) { items = []; ghost = ""; T.mGhost.textContent = ""; showBar([], null, true); }
+  });
+  bar.addEventListener("click", e => { const c = e.target.closest(".chip"); if (trying && c) take(Array.from(bar.children).indexOf(c)); });
+  T.copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(T.ta.value); } catch (e) { T.ta.select(); document.execCommand("copy"); }
+    cap.textContent = Lang.t(TRY_TEXT.copied);
+    setTimeout(() => { if (trying) cap.textContent = Lang.t(TRY_TEXT.cap); }, 2500);
+  });
+  T.clear.addEventListener("click", () => { T.ta.value = ""; nextOf = null; keptMai.clear(); changed(); T.ta.focus(); });
+
+  function startTry() {
+    run++; auto = false; select(TRY); reset(); trying = true;
+    F.box.classList.add("trying"); T.area.hidden = false; T.tools.hidden = false;
+    let saved = ""; try { saved = localStorage.getItem("try-text") || ""; } catch (e) {}
+    T.copy.textContent = Lang.t(TRY_BTN.copy); T.clear.textContent = Lang.t(TRY_BTN.clear);
+    T.ta.value = saved; T.ta.placeholder = Lang.t(TRY_TEXT.placeholder);
+    stepEl.textContent = ""; cap.textContent = Lang.t(TRY_TEXT.cap); note.hidden = false;
+    grow(); T.ta.focus({ preventScroll: true }); T.ta.setSelectionRange(saved.length, saved.length);
+    load().then(() => { if (trying) suggest(); });
+  }
+  function leaveTry() {
+    if (!trying) return;
+    trying = false; F.box.classList.remove("trying"); T.area.hidden = true; T.tools.hidden = true; note.hidden = true; nextOf = null;
+    T.mText.textContent = T.mGhost.textContent = "";
+  }
+  // A click in the box while the demo plays: your turn.
+  F.box.addEventListener("click", () => { if (!trying) startTry(); });
+
+  // ----- language switch: the demo's words follow -----
+  Lang.on(() => {
+    const keep = current;
+    drawTabs(); select(keep);
+    if (trying) { T.ta.placeholder = Lang.t(TRY_TEXT.placeholder); T.copy.textContent = Lang.t(TRY_BTN.copy); T.clear.textContent = Lang.t(TRY_BTN.clear); cap.textContent = Lang.t(TRY_TEXT.cap); if (engine) note.textContent = Lang.t(TRY_TEXT.note); }
+    else redraw();
+  });
+
+  drawTabs();
+  auto = !reduce;
+  play(0);
 })();
 </script>
 </body>

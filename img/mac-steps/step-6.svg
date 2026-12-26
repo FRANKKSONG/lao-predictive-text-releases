@@ -9,7 +9,7 @@
 <circle cx="54" cy="50" r="26" fill="#10110F"/>
 <text x="54" y="59" font-size="26" font-weight="700" fill="#E8BA4F" text-anchor="middle">6</text>
 <text x="96" y="61" font-size="32" font-weight="700" fill="#10110F" text-anchor="start">Turn on Accessibility</text>
-<text x="96" y="92" font-size="17" font-weight="400" fill="#50514A" text-anchor="start">The app opens a welcome window: click Open System Settings, then switch it on.</text>
+<text x="96" y="92" font-size="17" font-weight="400" fill="#50514A" text-anchor="start">In the welcome window: click Get started, then Open System Settings, then switch it on.</text>
 <g filter="url(#shadow)"><rect x="90" y="115" width="780" height="465" rx="12" fill="#fff"/></g>
 <rect x="90" y="115" width="780" height="465" rx="12" fill="none" stroke="#0000001f"/>
 <path d="M90 153h780" stroke="#0000001a"/>

@@ -551,7 +551,7 @@
 if (/Mac/.test(navigator.platform) && !navigator.maxTouchPoints) for (const id of ["cta-win", "cta-mac", "dl-win", "dl-mac"]) document.getElementById(id).classList.toggle("solid");
 
 // ---------- Donations: the page is linked once the QR picture or the link is there (donate.json, img/donate-qr.png). ----------
-if (false || location.hostname === "localhost") document.getElementById("give").hidden = false;
+if (true || location.hostname === "localhost") document.getElementById("give").hidden = false;
 
 // ---------- Language: ລາວ or English. Every element with data-en swaps its words; the choice is remembered. ----------
 const Lang = (function () {
